@@ -5,7 +5,7 @@ Tags: form, forms, contact form, custom form, form builder, form creator, form m
 Requires at least: 4.4
 Requires PHP: 5.4
 Tested up to: 4.8.2
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,6 +96,10 @@ Want to see what it feels like? Experience weForms first-hand with the [weForms 
 
 = weForms PRO WordPress Plugin Features =
 
+<strong>Want to unlock new features?</strong>
+
+[Upgrade to weForms PRO](https://wedevs.com/weforms/pricing/)
+
 The weForms PRO comes in 4 convenient pricing plans: Personal, Business, Professional, Developer. It contains more important and advanced features, such as:
 
  * Advanced fields
@@ -108,7 +112,7 @@ The weForms PRO comes in 4 convenient pricing plans: Personal, Business, Profess
  * PDF form submissions
  * Geolocation tracking
  * SMS notification
- * Email Marketing Integrations
+ * **Email Marketing Integrations**
     * MailChimp
     * MailPoet
     * AWeber
@@ -116,19 +120,21 @@ The weForms PRO comes in 4 convenient pricing plans: Personal, Business, Profess
     * Campaign Monitor
     * Get Response
     * Convert Kit
- * Productivity Tool Integration
+ * **Productivity Tool Integration**
     * Google Analytics
     * Zapier
     * Trello
- * Payment Integration
+ * **Payment Integration**
     * Paypal
     * Stripe
- * CRM Integration
+ * **CRM Integration**
     * Salesforce
     * Zoho
     * Hubspot
 
-=== Want to unlock new features? [Upgrade to weForms PRO](https://wedevs.com/weforms/pricing/). ===
+<strong>Want to unlock new features?</strong>
+
+[Upgrade to weForms PRO](https://wedevs.com/weforms/pricing/)
 
 == Installation ==
 
@@ -185,6 +191,10 @@ weForms is the most beginner friendly and fastest WordPress contact form plugin 
 17. Event registration form displayed on the site
 
 == Changelog ==
+
+= Version 1.1.1 (3 October, 2017) =
+
+ * **Fix**: Fatal error on completely new installation. As default form creation format has been changed, it was giving a fatal error.
 
 = Version 1.1.0 (2 October, 2017) =
 
