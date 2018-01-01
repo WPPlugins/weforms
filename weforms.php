@@ -5,7 +5,7 @@
  * Plugin URI: https://wedevs.com/weforms/
  * Author: weDevs
  * Author URI: https://wedevs.com/
- * Version: 1.2.3
+ * Version: 1.2.4
  * License: GPL2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: weforms
@@ -55,7 +55,7 @@ final class WeForms {
      *
      * @var string
      */
-    public $version = '1.2.3';
+    public $version = '1.2.4';
 
     /**
      * Form field value seperator
@@ -99,7 +99,7 @@ final class WeForms {
         register_activation_hook( __FILE__, array( $this, 'activate' ) );
         register_deactivation_hook( __FILE__, array( $this, 'deactivate' ) );
 
-        add_action( 'plugins_loaded', array( $this, 'plugin_upgrades' ) );
+        add_action( 'admin_init', array( $this, 'plugin_upgrades' ) );
         add_action( 'plugins_loaded', array( $this, 'init_plugin' ) );
     }
 
@@ -269,7 +269,7 @@ final class WeForms {
      */
     function plugin_upgrades() {
 
-        if ( ! is_admin() && ! current_user_can( 'manage_options' ) ) {
+        if ( ! current_user_can( 'manage_options' ) ) {
             return;
         }
 
@@ -364,8 +364,14 @@ final class WeForms {
      * @param string $msg
      */
     public static function log( $type = '', $msg = '' ) {
+
+        // default we are turning the debug mood on, but can be turned off
+        if ( defined( 'WEFORMS_DEBUG_LOG' ) &&  false === WEFORMS_DEBUG_LOG ) {
+           return;
+        }
+
         $msg = sprintf( "[%s][%s] %s\n", date( 'd.m.Y h:i:s' ), $type, $msg );
-        @error_log( $msg, 3, WP_CONTENT_DIR . '/weforms_log.txt' );
+        @error_log( $msg, 3, weforms_log_file_path() );
     }
 
     /**
