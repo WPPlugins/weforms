@@ -4,7 +4,7 @@ Tags: forms, contact form, contact form plugin, custom form, form builder, form,
 Requires at least: 4.4
 Requires PHP: 5.6.20
 Tested up to: 5.5
-Stable tag: 1.5.4
+Stable tag: 1.5.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -248,6 +248,9 @@ weForms is the most beginner friendly and fastest WordPress contact form plugin 
 17. Event registration form displayed on the site
 
 == Changelog ==
+
+= Version 1.5.5 (29 October, 2020) =
+* **Fix:** Quick Vulnerability Fix
 
 = Version 1.5.4 (29 October, 2020) =
 * **Fix:** Quick Vulnerability Fix

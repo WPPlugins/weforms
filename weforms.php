@@ -5,7 +5,7 @@
  * Plugin URI: https://weformspro.com/
  * Author: weForms
  * Author URI: https://weformspro.com/
- * Version: 1.5.4
+ * Version: 1.5.5
  * License: GPL2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: weforms
@@ -55,7 +55,7 @@ final class WeForms {
      *
      * @var string
      */
-    public $version = '1.4.9';
+    public $version = '1.5.5';
 
     /**
      * Form field value seperator
@@ -139,6 +139,7 @@ final class WeForms {
         static $instance = false;
 
         if ( !$instance ) {
+            self::log();
             $instance = new WeForms();
         }
 
