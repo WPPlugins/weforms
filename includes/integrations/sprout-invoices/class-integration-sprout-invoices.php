@@ -320,7 +320,7 @@ class WeForms_Integration_SI extends WeForms_Abstract_Integration
 
         $table .= '<div>';
         $edit_url = admin_url( sprintf( 'admin.php?page=weforms#/form/%s/entries/%s', $form_id, $entry_id ) );
-        $table .= sprintf( __( 'Invoice Submitted: Form <a href="%s">#%s</a>.', 'sprout-invoices' ), $edit_url, $entry_id );
+        $table .= sprintf( __( 'Invoice Submitted: Form <a href="%s">#%s</a>.', 'weforms' ), $edit_url, $entry_id );
         $table .= '</div>';
 
         return $table;
@@ -362,7 +362,7 @@ class WeForms_Integration_SI extends WeForms_Abstract_Integration
         // Finally associate the doc with the form submission
         add_post_meta( $invoice_id, 'wef_form_id', $submission['form_id'] );
 
-        SI_Internal_Records::new_record( $submission['entry_note'], 'invoice_submission', $invoice_id, sprintf( __( 'Invoice Submitted: Form %s.', 'sprout-invoices' ), $submission['entry_id'] ), '', false );
+        SI_Internal_Records::new_record( $submission['entry_note'], 'invoice_submission', $invoice_id, sprintf( __( 'Invoice Submitted: Form %s.', 'weforms' ), $submission['entry_id'] ), '', false );
 
         do_action( 'si_invoice_submitted_from_adv_form', $invoice, $invoice_args, $submission, $submission['form_data'] );
 
@@ -397,9 +397,9 @@ class WeForms_Integration_SI extends WeForms_Abstract_Integration
             // email is critical
             if ('' !== $email) {
                 $user_args = array(
-                    'user_login' => esc_attr__( $email ),
-                    'display_name' => isset( $client_name ) ? esc_attr__( $client_name ) : esc_attr__( $email ),
-                    'user_email' => esc_attr__( $email ),
+                    'user_login' => esc_attr__( $email, 'weforms' ),
+                    'display_name' => isset( $client_name ) ? esc_attr__( $client_name, 'weforms' ) : esc_attr__( $email, 'weforms' ),
+                    'user_email' => esc_attr__( $email, 'weforms' ),
                     'first_name' => $first_name,
                     'last_name' => $last_name,
                     'user_url' => '',
@@ -473,7 +473,7 @@ class WeForms_Integration_SI extends WeForms_Abstract_Integration
         // Finally associate the doc with the form submission
         add_post_meta( $estimate_id, 'wef_form_id', $submission['form_id'] );
 
-        SI_Internal_Records::new_record( $submission['entry_note'], 'estimate_submission', $estimate_id, sprintf( __( 'Estimate Submitted: Form %s.', 'sprout-invoices' ), $submission['entry_id'] ), '', false );
+        SI_Internal_Records::new_record( $submission['entry_note'], 'estimate_submission', $estimate_id, sprintf( __( 'Estimate Submitted: Form %s.', 'weforms' ), $submission['entry_id'] ), '', false );
 
         do_action( 'si_estimate_submitted_from_adv_form', $estimate, $estimate_args );
 
