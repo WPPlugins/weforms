@@ -39,7 +39,7 @@ class WeForms_Frontend_Form {
 
         $form = weforms()->form->get( $id );
 
-        if ( !$form->id ) {
+        if ( !$form->id || 'wpuf_contact_form' !== $form->data->post_type ) {
             return $this->show_error( __( 'The form couldn\'t be found.', 'weforms' ) );
         }
 
@@ -67,7 +67,9 @@ class WeForms_Frontend_Form {
         $show_credit      = weforms_get_settings( 'credit', false );
         $formid           = 'weforms-' . $form->id;
         $use_theme_css    = isset( $form_settings['use_theme_css'] ) ? $form_settings['use_theme_css'] : 'wpuf-style';
-
+        // if ( $use_theme_css === $form_settings['use_theme_css'] ) {
+        //     wp_dequeue_style( 'weforms-css' );
+        // }
         if ( isset( $atts['modal'] ) && 'true' == $atts['modal'] ) {
             wp_enqueue_script( 'weforms-modal-js', WEFORMS_ASSET_URI . '/modal/jquery.modal.js', [ 'jquery', 'weforms-form' ], false, false );
             wp_enqueue_style( 'weforms_modal_styles', WEFORMS_ASSET_URI . '/modal/jquery.modal.css' );
@@ -93,6 +95,23 @@ class WeForms_Frontend_Form {
             wp_add_inline_script( 'wpuf-form', $script );
         ?>
 
+
+        <?php if ( isset( $_GET['success_message'] ) ) : ?>
+            <?php
+                $return_to_form = remove_query_arg(
+                    array(
+                        'form_id',
+                        'form_page',
+                        'success_message',
+                    )
+                );
+            ?>
+            <div class="wpuf-success">
+				<?php echo $this->get_request_success_message(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered with wp_kses_post(). ?>
+                <br>
+                <a href="<?php echo esc_url( $return_to_form ) ?>"><?php esc_html_e( 'Return to form', 'weforms' ); ?></a>
+            </div>
+        <?php else: ?>
         <form class="wpuf-form-add <?php echo esc_attr( $formid ); ?> <?php echo esc_attr( $modal_class ); ?> <?php echo
         esc_attr( $use_theme_css ); ?>" action="" method="post"  <?php echo esc_attr( $modal_style ); ?> id="<?php echo
         esc_attr($modal_id); ?>">
@@ -121,27 +140,49 @@ class WeForms_Frontend_Form {
             </ul>
 
         </form>
-
+        <?php endif; ?>
         <?php
         if ( isset( $atts['modal'] ) && 'true' == esc_attr( $atts['modal'] ) ) {
             if ( isset( $atts['link'] ) ) {
-                printf( wp_kses_post(  '<p><a href="#modal-form" rel="modal:open">%s</a></p>', $atts['link'] ) );
+                printf( '<p><a href="#modal-form" rel="modal:open">%s</a></p>', esc_html( $atts['link'] ) );
             } else {
                 if ( isset( $atts['button'] ) ) {
                     $button_text = $atts['button'];
                 } else {
-                    $button_text = esc_html_e( 'Open Form', 'weforms' );
+                    $button_text = esc_html__( 'Open Form', 'weforms' );
                 }
-                printf( wp_kses_post( '<p><button><a href="#modal-form" rel="modal:open">%s</a></button></p>', $button_text ) );
+                printf( '<p><button><a href="#modal-form" rel="modal:open">%s</a></button></p>', esc_html( $button_text ) );
             }
         }
 
         if ( $show_credit ) {
-            printf( '<em>' . wp_kses_post( 'Powered by <a href="%s" target="_blank">weForms</a>', 'weforms' ) . '</em>', 'https://wordpress.org/plugins/weforms/' );
+            printf( '<em>' . wp_kses_post( __( 'Powered by <a href="%s" target="_blank">weForms</a>', 'weforms' ) ) . '</em>', 'https://wordpress.org/plugins/weforms/' );
         }
 
         weforms_track_form_view( $form->id );
     }
+
+	/**
+	 * Get the success message passed back in the query string, ready to print.
+	 *
+	 * The message is request text, so it is limited to post HTML and its square
+	 * brackets are encoded; a later shortcode pass over the form output (such as
+	 * core's the_content filter) must not be able to run it.
+	 *
+	 * @since 1.6.31
+	 *
+	 * @return string
+	 */
+	public function get_request_success_message() {
+		if ( ! isset( $_GET['success_message'] ) || ! \is_scalar( $_GET['success_message'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return '';
+		}
+
+		$message = \wp_kses_post( \wp_unslash( (string) $_GET['success_message'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		// Zero-padded: do_shortcode() turns &#91; and &#93; back into brackets on its way out.
+		return \str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), $message );
+	}
 
     /**
      * Render submit button
@@ -173,10 +214,15 @@ class WeForms_Frontend_Form {
 
             <?php do_action( 'weforms_submit_btn', $form_id, $form_settings ); ?>
 
-            <input type="submit" class="weforms_submit_btn wpuf_submit_<?php echo esc_attr( $form_id ); ?>" name="submit" value="<?php echo
-            esc_attr( $form_settings['submit_text'] ); ?>" />
-
+            <?php if ( 'wpuf-style' == $form_settings['use_theme_css'] ) : ?>
+                <input type="submit" class="weforms_submit_btn wpuf_submit_<?php echo esc_attr( $form_id ); ?>" name="submit" value="<?php echo
+                esc_attr( $form_settings['submit_text'] ); ?>" />
+            <?php else : ?>
+                <input type="submit" class="button button-primary wpuf_submit_<?php echo esc_attr( $form_id ); ?>" name="submit" value="<?php echo
+                esc_attr( $form_settings['submit_text'] ); ?>" />
+            <?php endif; ?>
         </li>
     <?php
     }
 }
+

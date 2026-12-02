@@ -121,6 +121,39 @@ class WeForms_Notification {
         $headers[]  = 'Content-Type: text/html; charset=UTF-8';
         $email_body = apply_filters( 'weforms_email_message', $this->get_formatted_body( $message ), $notification['message'], $headers );
 
+        /**
+         * Added the display style to the safe styles during wp_kses_post().
+         * WP kses post removes the display css property that we need when formatting the Checkbox and Multiple Choice Grids.
+         * This function will only run during the notification process.
+         *
+         * @since 1.6.17
+         */
+        add_filter( 'safe_style_css', function( $styles ) {
+            $styles[] = 'display';
+            return $styles;
+        } );
+
+        /**
+         * Added the input tag to the allowed html during wp_kses_post().
+         * WP kses post removes the input tag that we need when formatting the Checkbox and Multiple Choice Grids.
+         * The $message variable is formatted during the entry creation process. The values from the form are sanitized to avoid
+         * any issues with malicious inputs.
+         *
+         * This function is only used during the notification process.
+         *
+         * @since 1.6.17
+         */
+        add_filter( 'wp_kses_allowed_html', function( $html ) {
+            $html['input'] = array(
+                'class'    => array(),
+                'name'     => array(),
+                'type'     => array(),
+                'value'    => array(),
+                'checked'  => array(),
+                'disabled' => array(),
+            );
+            return $html;
+        } );
         weforms()->emailer->send( $to, $subject, wp_kses_post( htmlspecialchars_decode( $email_body ) ) , $headers );
     }
 
@@ -397,7 +430,7 @@ class WeForms_Notification {
                 break;
 
             case 'url_referer':
-                return isset( $_SERVER['HTTP_REFERER'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_REFERER'] ) ) : '';
+                return isset( $_SERVER['HTTP_REFERER'] ) ? sanitize_url( wp_unslash( $_SERVER['HTTP_REFERER'] ) ) : '';
                 break;
 
             case 'url_login':
@@ -463,33 +496,145 @@ class WeForms_Notification {
     }
 
     /**
-     * Parse out the custom fields with entry meta values
+     * Parse out the custom fields with options or values. Since the options are what is stored, options may need to be
+     * used to find the value from the field settings.
      *
-     * @param string $text
+     * For example, let's say we have the following options:
+     * DEPARTMENT / EMAIL
+     * Support / support@example.com
+     * Sales / sales@example.com
      *
-     * @return string
+     * Users need the ability to pass {field:department} and get "Support",
+     * and {value:department} to get support@email.com.
+     *
+     * Users can also pass {product:meta_name} for a multiple product field to get the names of the selected products.
+     *
+     * @param string $text The text to parse.
+     * @param int    $entry_id The entry ID. Optional. Default null if tags to be replaced are on the frontend.
+     *
+     * @return string  $text The parsed text.
      */
-    public static function replace_field_tags( $text, $entry_id ) {
-        $pattern = '/{field:(\w*)}/';
-
-        preg_match_all( $pattern, $text, $matches );
-
-        // bail out if nothing found to be replaced
-        if ( !$matches ) {
-            return $text;
+    public static function replace_field_tags( $text, $entry_id = null ) {
+        // Validate data.
+        if ( empty( $text ) || !isset( $entry_id ) ) {
+            return;
         }
 
-        foreach ( $matches[1] as $index => $meta_key ) {
-            $meta_value = weforms_get_entry_meta( $entry_id, $meta_key, true );
+        // Users looking for {field:something} or {value:something}, determine which one.
+        $is_field   = preg_match_all( '/{field:(\w*)}/', $text, $matches_field );
+        $is_value   = preg_match_all( '/{value:(\w*)}/', $text, $matches_value );
+        $is_product = preg_match_all( '/{product:(\w*)}/', $text, $matches_product );
 
-            if ( is_array( $meta_value ) ) {
-                $meta_value = implode( WeForms::$field_separator, $meta_value );
+        if ( $is_field ) {
+            $meta_keys   = $matches_field[1];
+            // Create an array of meta values to replace.
+            $meta_values = array();
+            foreach ( $meta_keys as $meta_key ) {
+                $meta_value = weforms_get_entry_meta( $entry_id, $meta_key, true );
+                // Array values (checkboxes, multi-selects) must be flattened before replacing.
+                if ( \is_array( $meta_value ) ) {
+                    $meta_value = \implode( WeForms::$field_separator, $meta_value );
+                }
+                // Add values to the array.
+                array_push( $meta_values, $meta_value );
             }
-
-            $text       = str_replace( $matches[0][$index], $meta_value, $text );
+            // $text may include HTML tags, only replace tag that was matched. Replace all matches.
+            $text = str_replace( $matches_field[0], $meta_values, $text );
         }
+        if ( $is_value ) {
+            $meta_keys       = $matches_value[1];
+            // Create an array of modified values to replace.
+            $modified_values = array();
+            foreach ( $meta_keys as $meta_key ) {
+                $form_field_values  = WeForms_Form_Entry::get_form( $entry_id )->get_field_values()[ $meta_key ]['options'];
+                $meta_value         = weforms_get_entry_meta( $entry_id, $meta_key, true );
+                $modified_value     = array_search( $meta_value, $form_field_values );
+                // Add values to the array.
+                array_push( $modified_values, $modified_value );
+                if ( is_array( $modified_value ) ) {
+                    $modified_value = implode( WeForms::$field_separator, $modified_value );
+                }
+            }
+            // $text may include HTML tags, only replace tag that was matched.
+            $text = str_replace( $matches_value[0], $modified_values, $text );
+        }
+        if ( $is_product ) {
+            $modified_values = array();
+            foreach ( $matches_product[1] as $meta_key ) {
+                array_push( $modified_values, self::get_product_tag_value( $entry_id, $meta_key ) );
+            }
+            // $text may include HTML tags, only replace tag that was matched.
+            $text = str_replace( $matches_product[0], $modified_values, $text );
+        }
+
+        /**
+         * Filters the notification text after the {field:}, {value:}, and {product:} tags are replaced.
+         *
+         * Allows custom templating snippets and field logic.
+         *
+         * @since 1.6.30
+         *
+         * @param string $text     The text with field tags replaced.
+         * @param int    $entry_id The entry ID.
+         */
+        $text = \apply_filters( 'weforms_notification_replace_field_tags', $text, $entry_id );
 
         return $text;
+    }
+
+    /**
+     * Get the {product:meta_name} replacement for a multiple product field.
+     *
+     * Returns the names of the selected products, joined by the field separator. A product is only included when
+     * its name is one of the field's configured options and its submitted quantity (when present) is at least 1.
+     * The names come from the form's options, never from the submitted value.
+     *
+     * @since 1.6.30
+     *
+     * @param int    $entry_id The entry ID.
+     * @param string $meta_key The multiple product field's meta name.
+     *
+     * @return string The product names, or an empty string when none can be determined.
+     */
+    private static function get_product_tag_value( $entry_id, $meta_key ) {
+        $form = WeForms_Form_Entry::get_form( $entry_id );
+
+        if ( empty( $form ) ) {
+            return '';
+        }
+
+        $form_field_values = $form->get_field_values();
+
+        if ( empty( $form_field_values[ $meta_key ]['options'] ) || ! \is_array( $form_field_values[ $meta_key ]['options'] ) ) {
+            return '';
+        }
+
+        $options    = $form_field_values[ $meta_key ]['options'];
+        $meta_value = weforms_get_entry_meta( $entry_id, $meta_key, true );
+
+        if ( ! \is_array( $meta_value ) ) {
+            return '';
+        }
+
+        // Multiple products are an array of arrays, so parse each selected product.
+        $product_names = array();
+        foreach ( $meta_value as $product ) {
+            if ( ! \is_array( $product ) || ! isset( $product['product'] ) || ( ! \is_string( $product['product'] ) && ! \is_int( $product['product'] ) ) ) {
+                continue;
+            }
+
+            if ( isset( $product['quantity'] ) && (float) $product['quantity'] < 1 ) {
+                continue;
+            }
+
+            if ( ! \array_key_exists( $product['product'], $options ) ) {
+                continue;
+            }
+
+            array_push( $product_names, (string) $product['product'] );
+        }
+
+        return \implode( WeForms::$field_separator, $product_names );
     }
 
     /**
@@ -537,6 +682,7 @@ class WeForms_Notification {
      * @return string
      */
     public static function replace_file_tags( $text, $entry_id ) {
+        $text    = $text ?? '';
         $pattern = '/{(?:image|file):(\w*)}/';
 
         preg_match_all( $pattern, $text, $matches );
@@ -549,18 +695,11 @@ class WeForms_Notification {
         foreach ( $matches[1] as $index => $meta_key ) {
             $meta_value = weforms_get_entry_meta( $entry_id, $meta_key, true );
 
-            $files = [];
+            $files       = [];
+            $attachments = is_array( $meta_value ) ? $meta_value : array( $meta_value );
 
-            if ( is_array( $meta_value ) ) {
-                foreach ( $meta_value as $key => $attachment_id ) {
-                    $file_url = wp_get_attachment_url( $attachment_id );
-
-                    if ( $file_url ) {
-                        $files[] = $file_url;
-                    }
-                }
-            } else {
-                $file_url = wp_get_attachment_url( $attachment_id );
+            foreach ( $attachments as $attachment_id ) {
+                $file_url = WeForms_Upload_Protection::get_notification_url( $attachment_id );
 
                 if ( $file_url ) {
                     $files[] = $file_url;
@@ -625,8 +764,15 @@ class WeForms_Notification {
         }
 
         $form     = weforms()->form->get( $this->args['form_id'] );
-        $entry    = $form->entries()->get( $this->args['entry_id'] );
-        $fields   = $entry->get_fields();
+
+        WeForms_Upload_Protection::begin_signed_urls();
+
+        try {
+            $entry  = $form->entries()->get( $this->args['entry_id'] );
+            $fields = $entry->get_fields();
+        } finally {
+            WeForms_Upload_Protection::end_signed_urls();
+        }
 
         if ( !$fields ) {
             return $text;
@@ -648,7 +794,7 @@ class WeForms_Notification {
             $table .= '<tr class="field-value">';
             $table .= '<td>';
 
-            if ( in_array( $value['type'], [ 'multiple_select', 'checkbox_field' ] ) ) {
+            if ( in_array( $value['type'], array( 'multiple_select', 'checkbox_field' ) ) ) {
                 $field_value = is_array( $field_value ) ? $field_value : [];
 
                 if ( $field_value ) {
@@ -661,6 +807,8 @@ class WeForms_Notification {
                 } else {
                     $table .= '&mdash;';
                 }
+            } elseif ( in_array( $value['type'], array( 'google_map' ) ) ) {
+                $table .= $field_value['address'];
             } else {
                 $table .= $field_value;
             }

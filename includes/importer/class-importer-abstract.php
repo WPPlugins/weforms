@@ -149,8 +149,8 @@ abstract class WeForms_Importer_Abstract {
             return;
         } ?>
         <div class="notice notice-info">
-            <p><strong><?php printf( esc_html_e( '%s Detected', 'weforms' ), wp_kses_post( $this->get_importer_name() ) ); ?></strong></p>
-            <p><?php printf( wp_kses_post( 'Hey, looks like you have <strong>%s</strong> installed. Would you like to <strong>import</strong> the forms into weForms?', 'weforms' ), wp_kses_post ( $this->get_importer_name() ) ); ?></p>
+            <p><strong><?php printf( esc_html__( '%s Detected', 'weforms' ), wp_kses_post( $this->get_importer_name() ) ); ?></strong></p>
+            <p><?php printf( wp_kses_post( __( 'Hey, looks like you have <strong>%s</strong> installed. Would you like to <strong>import</strong> the forms into weForms?', 'weforms' ) ), wp_kses_post ( $this->get_importer_name() ) ); ?></p>
 
             <p>
                 <a href="#" class="button button-primary weforms-import-<?php echo esc_attr( $this->id );?>" id="weforms-import-<?php echo esc_attr( $this->id );?>"><?php esc_html_e( 'Import Forms', 'weforms' ); ?></a>
@@ -894,22 +894,23 @@ abstract class WeForms_Importer_Abstract {
      */
     public function get_default_form_settings() {
         $form_settings = [
-            'redirect_to'        => 'same',
-            'message'            => __( 'Thanks for contacting us! We will get in touch with you shortly.', 'weforms' ),
-            'page_id'            => '',
-            'url'                => '',
-            'submit_text'        => __( 'Submit Query', 'weforms' ),
-            'schedule_form'      => 'false',
-            'schedule_start'     => '',
-            'schedule_end'       => '',
-            'sc_pending_message' => __( 'Form submission hasn\'t been started yet', 'weforms' ),
-            'sc_expired_message' => __( 'Form submission is now closed.', 'weforms' ),
-            'require_login'      => 'false',
-            'req_login_message'  => __( 'You need to login to submit a query.', 'weforms' ),
-            'limit_entries'      => 'false',
-            'limit_number'       => '1000',
-            'limit_message'      => __( 'Sorry, we have reached the maximum number of submissions.', 'weforms' ),
-            'label_position'     => 'above',
+            'redirect_to'           => 'same',
+            'message'               => __( 'Thanks for contacting us! We will get in touch with you shortly.', 'weforms' ),
+            'page_id'               => '',
+            'url'                   => '',
+            'submit_text'           => __( 'Submit Query', 'weforms' ),
+            'schedule_form'         => 'false',
+            'schedule_start'        => '',
+            'schedule_end'          => '',
+            'humanpresence_enabled' => false,
+            'sc_pending_message'    => __( 'Form submission hasn\'t been started yet', 'weforms' ),
+            'sc_expired_message'    => __( 'Form submission is now closed.', 'weforms' ),
+            'require_login'         => 'false',
+            'req_login_message'     => __( 'You need to login to submit a query.', 'weforms' ),
+            'limit_entries'         => 'false',
+            'limit_number'          => '1000',
+            'limit_message'         => __( 'Sorry, we have reached the maximum number of submissions.', 'weforms' ),
+            'label_position'        => 'above',
         ];
 
         return $form_settings;

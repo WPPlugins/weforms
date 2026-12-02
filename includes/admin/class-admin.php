@@ -21,6 +21,7 @@ class WeForms_Admin {
         add_action( 'weforms_settings_tab_content_general', [ $this, 'settings_tab_general' ] );
         add_action( 'weforms_settings_tab_content_recaptcha', [ $this, 'settings_tab_recaptcha' ] );
         add_action( 'weforms_settings_tab_content_secure-database', [ $this, 'settings_tab_secure_database' ] );
+        add_action( 'weforms_settings_tab_content_humanpresence', [ $this, 'settings_tab_humanpresence' ] );
         add_action( 'weforms_settings_tab_content_privacy', [ $this, 'settings_tab_privacy' ] );
     }
 
@@ -169,9 +170,17 @@ class WeForms_Admin {
      * @return void
      */
     public function export_form_entries() {
+        if ( ! current_user_can( 'administrator' ) ) {
+            wp_die( esc_html__( 'You do not have permission to export entries', 'weforms' ) );
+        }
+
+        if ( ! wp_verify_nonce( $_REQUEST['_wpnonce'], 'weforms-export-entries' ) ) {
+            wp_die( esc_html__( 'Invalid nonce', 'weforms' ) );
+        }
+
         $form_id = isset( $_REQUEST['selected_forms'] ) ? absint( $_REQUEST['selected_forms'] ) : 0;
 
-        if ( !$form_id ) {
+        if ( ! $form_id ) {
             return;
         }
 
@@ -337,6 +346,11 @@ class WeForms_Admin {
             'icon'  => WEFORMS_ASSET_URI . '/images/integrations/secure-database.png',
         ];
 
+        $tabs['humanpresence'] = [
+            'label' => __( 'Human Presence', 'weforms' ),
+            'icon'  => WEFORMS_ASSET_URI . '/images/integrations/hp-shield.svg',
+        ];
+
         /* TODO:  Refactor this block when more options are added in privacy settings*/
         if ( class_exists( 'WeForms_Pro' ) ) {
             $tabs['privacy'] = [
@@ -378,6 +392,16 @@ class WeForms_Admin {
      */
     public function settings_tab_secure_database( $tab ) {
         include __DIR__ . '/views/weforms-settings-secure-database.php';
+    }
+    /**
+     * Human Presence tab content
+     *
+     * @param array $tab
+     *
+     * @return void
+     */
+    public function settings_tab_humanpresence( $tab ) {
+        include __DIR__ . '/views/weforms-settings-humanpresence.php';
     }
     /**
      * Privacy tab content

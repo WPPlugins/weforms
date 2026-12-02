@@ -1,14 +1,14 @@
-# Copyright (C) 2021 weForms
+# Copyright (C) 2026 weForms
 # This file is distributed under the GPL2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: weForms 1.6.5\n"
+"Project-Id-Version: weForms 1.6.31\n"
 "Report-Msgid-Bugs-To: https://wedevs.com/contact/\n"
-"POT-Creation-Date: 2021-02-18 21:24:28+00:00\n"
+"POT-Creation-Date: 2026-12-02 21:08:08+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2021-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -22,7 +22,7 @@ msgstr ""
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-Bookmarks: \n"
 "X-Textdomain-Support: yes\n"
-"X-Generator: grunt-wp-i18n 1.0.3\n"
+"X-Generator: grunt-wp-i18n 1.0.4\n"
 
 #: includes/templates/class-template-website-feedback-form.php:59
 #: includes/templates/class-template-website-feedback-form.php:72
@@ -58,113 +58,121 @@ msgstr ""
 msgid "Welcome to weForms"
 msgstr ""
 
-#: includes/admin/class-admin.php:36 includes/admin/class-admin.php:58
+#: includes/admin/class-admin.php:37 includes/admin/class-admin.php:59
 msgid "Contact Forms"
 msgstr ""
 
-#: includes/admin/class-admin.php:56
+#: includes/admin/class-admin.php:57
 msgid "Forms"
 msgstr ""
 
-#: includes/admin/class-admin.php:57 includes/class-form-widget.php:49
-#: includes/functions.php:753
+#: includes/admin/class-admin.php:58 includes/class-form-widget.php:49
+#: includes/functions.php:1537
 msgid "Form"
 msgstr ""
 
-#: includes/admin/class-admin.php:59
+#: includes/admin/class-admin.php:60
 msgid "Add Form"
 msgstr ""
 
-#: includes/admin/class-admin.php:60
+#: includes/admin/class-admin.php:61
 msgid "Add New Form"
 msgstr ""
 
-#: includes/admin/class-admin.php:61
+#: includes/admin/class-admin.php:62
 msgid "Edit"
 msgstr ""
 
-#: includes/admin/class-admin.php:62
+#: includes/admin/class-admin.php:63
 msgid "Edit Form"
 msgstr ""
 
-#: includes/admin/class-admin.php:63
+#: includes/admin/class-admin.php:64
 msgid "New Form"
 msgstr ""
 
-#: includes/admin/class-admin.php:64 includes/admin/class-admin.php:65
+#: includes/admin/class-admin.php:65 includes/admin/class-admin.php:66
 msgid "View Form"
 msgstr ""
 
-#: includes/admin/class-admin.php:66
+#: includes/admin/class-admin.php:67
 msgid "Search Form"
 msgstr ""
 
-#: includes/admin/class-admin.php:67
+#: includes/admin/class-admin.php:68
 msgid "No Form Found"
 msgstr ""
 
-#: includes/admin/class-admin.php:68
+#: includes/admin/class-admin.php:69
 msgid "No Form Found in Trash"
 msgstr ""
 
-#: includes/admin/class-admin.php:69
+#: includes/admin/class-admin.php:70
 msgid "Parent Form"
 msgstr ""
 
-#: includes/admin/class-admin.php:84
+#: includes/admin/class-admin.php:85
 msgid "weForms - The Best Contact Form"
 msgstr ""
 
-#: includes/admin/class-admin.php:87
+#: includes/admin/class-admin.php:88
 msgid "All Forms"
 msgstr ""
 
-#: includes/admin/class-admin.php:88
+#: includes/admin/class-admin.php:89
 msgid "Entries"
 msgstr ""
 
-#: includes/admin/class-admin.php:89
+#: includes/admin/class-admin.php:90
 msgid "Tools"
 msgstr ""
 
-#: includes/admin/class-admin.php:93
+#: includes/admin/class-admin.php:94
 msgid "Modules"
 msgstr ""
 
-#: includes/admin/class-admin.php:96
+#: includes/admin/class-admin.php:97
 #: includes/admin/views/weforms-settings-general.php:14
 #: includes/admin/views/weforms-settings-general.php:15
 #: includes/admin/views/weforms-settings-general.php:16
 msgid "Premium"
 msgstr ""
 
-#: includes/admin/class-admin.php:101
+#: includes/admin/class-admin.php:102
 msgid "<span style=\"color:#f18500\">Help</span>"
 msgstr ""
 
-#: includes/admin/class-admin.php:102 includes/admin/class-admin.php:343
+#: includes/admin/class-admin.php:103 includes/admin/class-admin.php:357
 #: includes/admin/views/weforms-settings-privacy.php:1
 msgid "Privacy"
 msgstr ""
 
-#: includes/admin/class-admin.php:107 weforms.php:394
+#: includes/admin/class-admin.php:108 weforms.php:395
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:186
-#: includes/api/class-weforms-forms-controller.php:1368
-#: includes/functions.php:773
+#: includes/admin/class-admin.php:174
+msgid "You do not have permission to export entries"
+msgstr ""
+
+#: includes/admin/class-admin.php:178
+msgid "Invalid nonce"
+msgstr ""
+
+#: includes/admin/class-admin.php:195
+#: includes/api/class-weforms-forms-controller.php:1371
+#: includes/functions.php:1557
 msgid "IP Address"
 msgstr ""
 
-#: includes/admin/class-admin.php:187
-#: includes/api/class-weforms-forms-controller.php:1369
-#: includes/functions.php:764
+#: includes/admin/class-admin.php:196
+#: includes/api/class-weforms-forms-controller.php:1372
+#: includes/functions.php:1548
 #: includes/templates/class-template-restaurant-reservation.php:61
 msgid "Date"
 msgstr ""
 
-#: includes/admin/class-admin.php:308
+#: includes/admin/class-admin.php:317
 msgid "If you like %1$s please leave us a %2$s rating."
 msgstr ""
 
@@ -172,203 +180,213 @@ msgstr ""
 msgid "weForms"
 msgstr ""
 
-#: includes/admin/class-admin.php:326
+#: includes/admin/class-admin.php:335
 #: includes/admin/views/weforms-settings-general.php:1
 msgid "General Settings"
 msgstr ""
 
-#: includes/admin/class-admin.php:331
+#: includes/admin/class-admin.php:340
 #: includes/admin/views/weforms-settings-recaptcha.php:1
 #: includes/fields/class-field-recaptcha.php:9
 msgid "reCaptcha"
 msgstr ""
 
-#: includes/admin/class-admin.php:336
+#: includes/admin/class-admin.php:345
 #: includes/admin/views/weforms-settings-secure-database.php:1
 msgid "Secure Database"
 msgstr ""
 
-#: includes/admin/class-admin.php:409
+#: includes/admin/class-admin.php:350
+#: includes/admin/views/humanpresence-settings.php:3
+#: includes/admin/views/weforms-settings-humanpresence.php:1
+msgid "Human Presence"
+msgstr ""
+
+#: includes/admin/class-admin.php:433
 msgid ""
 "You&#39;re using weForms Free. For more features, modules and more consider "
 "upgrading to Pro."
 msgstr ""
 
-#: includes/admin/class-admin.php:412
+#: includes/admin/class-admin.php:436
 msgid "UPGRADE NOW!"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:45 includes/functions.php:1167
-#: includes/functions.php:1170
+#: includes/admin/class-form-builder-assets.php:46 includes/functions.php:1952
+#: includes/functions.php:1955
 msgid "New Form Submission"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:82
-#: includes/admin/class-form-builder-assets.php:291
+#: includes/admin/class-form-builder-assets.php:88
+#: includes/admin/class-form-builder-assets.php:289
 #: includes/class-scripts-styles.php:426
 msgid "Are you sure?"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:261
+#: includes/admin/class-form-builder-assets.php:259
 msgid "Advanced Options"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:262
+#: includes/admin/class-form-builder-assets.php:260
 msgid "Quiz Options"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:263
+#: includes/admin/class-form-builder-assets.php:261
 msgid "Are you sure you want to delete this field?"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:264
+#: includes/admin/class-form-builder-assets.php:262
 #: includes/class-scripts-styles.php:427
 msgid "Yes, delete it"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:265
+#: includes/admin/class-form-builder-assets.php:263
 #: includes/class-scripts-styles.php:428
 msgid "No, cancel it"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:266
+#: includes/admin/class-form-builder-assets.php:264
 msgid "OK"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:267
-#: includes/library/appsero/Insights.php:677
+#: includes/admin/class-form-builder-assets.php:265
 msgid "Cancel"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:268
+#: includes/admin/class-form-builder-assets.php:266
 #: includes/admin/class-shortcode-button.php:84
 msgid "Close"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:269
+#: includes/admin/class-form-builder-assets.php:267
 msgid "Disable"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:270
+#: includes/admin/class-form-builder-assets.php:268
 msgid "This field must contain at least one choice"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:271
+#: includes/admin/class-form-builder-assets.php:269
 #: includes/fields/class-field-checkbox.php:90
-#: includes/fields/class-field-dropdown.php:93
-#: includes/fields/class-field-multidropdown.php:64
-#: includes/fields/class-field-radio.php:95
+#: includes/fields/class-field-dropdown.php:94
+#: includes/fields/class-field-multidropdown.php:74
+#: includes/fields/class-field-radio.php:96
 msgid "Option"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:272
+#: includes/admin/class-form-builder-assets.php:270
 msgid "Row"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:273
+#: includes/admin/class-form-builder-assets.php:271
 msgid "Column"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:274
+#: includes/admin/class-form-builder-assets.php:272
 msgid "This field must contain at least one column"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:275
+#: includes/admin/class-form-builder-assets.php:273
 msgid "is available in Pro version"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:276
+#: includes/admin/class-form-builder-assets.php:274
 msgid "Please upgrade to the Pro version to unlock all these awesome features"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:277
+#: includes/admin/class-form-builder-assets.php:275
 msgid "Get the Pro version"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:278
+#: includes/admin/class-form-builder-assets.php:276
 msgid "Select"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:279
+#: includes/admin/class-form-builder-assets.php:277
 msgid "Saved form data"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:280
+#: includes/admin/class-form-builder-assets.php:278
 msgid "You have unsaved changes."
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:281
+#: includes/admin/class-form-builder-assets.php:279
 msgid "Are you sure to leave this page?"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:282
+#: includes/admin/class-form-builder-assets.php:280
 msgid "Click to copy shortcode"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:284
+#: includes/admin/class-form-builder-assets.php:282
 msgid "Select an image"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:285
+#: includes/admin/class-form-builder-assets.php:283
 msgid "Please select an image"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:286
+#: includes/admin/class-form-builder-assets.php:284
 msgid "Upload an image"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:288
+#: includes/admin/class-form-builder-assets.php:286
 msgid "Share Your Form"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:289
+#: includes/admin/class-form-builder-assets.php:287
 msgid ""
 "Sharing your form enables <strong>anyone</strong> to view and submit the "
 "form without inserting the shortcode to a page."
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:290
+#: includes/admin/class-form-builder-assets.php:288
 msgid "Anyone with this URL will be able to view and submit this form."
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:292
+#: includes/admin/class-form-builder-assets.php:290
 msgid "You must select a notification"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:293
+#: includes/admin/class-form-builder-assets.php:291
 msgid "Anyone with existing URL won't be able to view and submit the form anymore."
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:294
+#: includes/admin/class-form-builder-assets.php:292
 msgid "Disable Sharing"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:316
+#: includes/admin/class-form-builder-assets.php:314
 msgid "Notifications"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:317
+#: includes/admin/class-form-builder-assets.php:315
 msgid "Integrations"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:339
+#: includes/admin/class-form-builder-assets.php:337
 msgid "Form Settings"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:340
+#: includes/admin/class-form-builder-assets.php:338
 msgid "Submission Restriction"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:341
+#: includes/admin/class-form-builder-assets.php:339
 msgid "Display Settings"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:376
-#: includes/admin/class-privacy.php:242 includes/functions.php:771
+#: includes/admin/class-form-builder-assets.php:340
+#: includes/fields/class-field-humanpresence.php:9
+msgid "HP Anti-Spam"
+msgstr ""
+
+#: includes/admin/class-form-builder-assets.php:379
+#: includes/admin/class-privacy.php:244 includes/functions.php:1555
 msgid "User"
 msgstr ""
 
-#: includes/admin/class-form-builder-assets.php:378 includes/functions.php:775
+#: includes/admin/class-form-builder-assets.php:381 includes/functions.php:1559
 #: includes/integrations/mailpoet/component/template.php:38
 #: includes/templates/class-template-conference-proposal.php:33
 #: includes/templates/class-template-donation-form.php:32
@@ -635,28 +653,28 @@ msgstr ""
 msgid "The weForms payment data."
 msgstr ""
 
-#: includes/admin/class-privacy.php:246
+#: includes/admin/class-privacy.php:248
 #: includes/templates/class-template-product-order-form.php:110
 msgid "Total"
 msgstr ""
 
-#: includes/admin/class-privacy.php:250
+#: includes/admin/class-privacy.php:252
 msgid "Gateway"
 msgstr ""
 
-#: includes/admin/class-privacy.php:254
+#: includes/admin/class-privacy.php:256
 msgid "Transaction ID"
 msgstr ""
 
-#: includes/admin/class-privacy.php:258
+#: includes/admin/class-privacy.php:260
 msgid "Payment Status"
 msgstr ""
 
-#: includes/admin/class-privacy.php:262
+#: includes/admin/class-privacy.php:264
 msgid "Payment Data"
 msgstr ""
 
-#: includes/admin/class-privacy.php:266
+#: includes/admin/class-privacy.php:268
 msgid "Transaction Time"
 msgstr ""
 
@@ -808,30 +826,30 @@ msgstr ""
 #: includes/admin/class-promotion.php:349
 #: includes/admin/class-promotion.php:371
 #: includes/admin/class-promotion.php:375 includes/class-ajax.php:99
-#: includes/fields/class-abstract-fields.php:533
-#: includes/fields/class-abstract-fields.php:537
+#: includes/fields/class-abstract-fields.php:541
+#: includes/fields/class-abstract-fields.php:545
 #: includes/fields/class-field-checkbox.php:107
 #: includes/fields/class-field-checkbox.php:111
-#: includes/fields/class-field-date.php:121
-#: includes/fields/class-field-date.php:125
-#: includes/fields/class-field-dropdown.php:111
-#: includes/fields/class-field-dropdown.php:115
-#: includes/fields/class-field-email.php:102
-#: includes/fields/class-field-email.php:106
+#: includes/fields/class-field-date.php:152
+#: includes/fields/class-field-date.php:156
+#: includes/fields/class-field-dropdown.php:112
+#: includes/fields/class-field-dropdown.php:116
+#: includes/fields/class-field-email.php:104
+#: includes/fields/class-field-email.php:108
 #: includes/fields/class-field-image.php:129
 #: includes/fields/class-field-image.php:133
-#: includes/fields/class-field-multidropdown.php:82
-#: includes/fields/class-field-multidropdown.php:86
-#: includes/fields/class-field-name.php:202
-#: includes/fields/class-field-name.php:206
-#: includes/fields/class-field-radio.php:112
-#: includes/fields/class-field-radio.php:116
-#: includes/fields/class-field-text.php:139
+#: includes/fields/class-field-multidropdown.php:92
+#: includes/fields/class-field-multidropdown.php:96
+#: includes/fields/class-field-name.php:209
+#: includes/fields/class-field-name.php:213
+#: includes/fields/class-field-radio.php:113
+#: includes/fields/class-field-radio.php:117
 #: includes/fields/class-field-text.php:143
-#: includes/fields/class-field-textarea.php:128
-#: includes/fields/class-field-textarea.php:132
-#: includes/fields/class-field-url.php:94
+#: includes/fields/class-field-text.php:147
+#: includes/fields/class-field-textarea.php:139
+#: includes/fields/class-field-textarea.php:143
 #: includes/fields/class-field-url.php:98
+#: includes/fields/class-field-url.php:102
 msgid "Unauthorized operation"
 msgstr ""
 
@@ -886,8 +904,8 @@ msgstr ""
 #: includes/admin/views/display-settings.php:33
 #: includes/fields/class-abstract-fields.php:209
 #: includes/fields/class-field-checkbox.php:64
-#: includes/fields/class-field-name.php:148
-#: includes/fields/class-field-radio.php:69
+#: includes/fields/class-field-name.php:155
+#: includes/fields/class-field-radio.php:70
 #: includes/templates/class-template-event-registration.php:56
 #: includes/templates/class-template-event-registration.php:82
 #: includes/templates/class-template-loan-application-form.php:133
@@ -970,8 +988,8 @@ msgstr ""
 #: includes/admin/views/display-settings.php:34
 #: includes/fields/class-abstract-fields.php:210
 #: includes/fields/class-field-checkbox.php:65
-#: includes/fields/class-field-name.php:149
-#: includes/fields/class-field-radio.php:70
+#: includes/fields/class-field-name.php:156
+#: includes/fields/class-field-radio.php:71
 #: includes/templates/class-template-bug-report.php:112
 #: includes/templates/class-template-event-registration.php:57
 #: includes/templates/class-template-event-registration.php:83
@@ -1096,6 +1114,10 @@ msgstr ""
 msgid "Submit Button text"
 msgstr ""
 
+#: includes/admin/views/humanpresence-settings.php:8
+msgid "Enable HP Anti-Spam"
+msgstr ""
+
 #: includes/admin/views/submission-restriction.php:4
 msgid "Schedule form"
 msgstr ""
@@ -1214,8 +1236,16 @@ msgstr ""
 msgid "SparkPost API Key"
 msgstr ""
 
+#: includes/admin/views/weforms-settings-general.php:50
+msgid "Fill your SparkPost <a href=\"%s\" target=\"_blank\">API Key</a>."
+msgstr ""
+
 #: includes/admin/views/weforms-settings-general.php:55
 msgid "Show Credit"
+msgstr ""
+
+#: includes/admin/views/weforms-settings-general.php:59
+msgid "Show <em>powered by weForms</em> credit in form footer."
 msgstr ""
 
 #: includes/admin/views/weforms-settings-general.php:64
@@ -1267,6 +1297,21 @@ msgstr ""
 #: includes/admin/views/weforms-settings-privacy.php:29
 #: includes/admin/views/weforms-settings-recaptcha.php:34
 msgid "Save Changes"
+msgstr ""
+
+#: includes/admin/views/weforms-settings-humanpresence.php:5
+msgid ""
+"Human Presence takes a revolutionary approach to BOT detection and website "
+"security that utilizes \"human-centered\" learning algorithms to protect "
+"against suspicious activity."
+msgstr ""
+
+#: includes/admin/views/weforms-settings-humanpresence.php:8
+msgid "Ready to protect your forms? "
+msgstr ""
+
+#: includes/admin/views/weforms-settings-humanpresence.php:8
+msgid "Click here to receive a special discount on Human Presence for weForms"
 msgstr ""
 
 #: includes/admin/views/weforms-settings-privacy.php:6
@@ -1351,7 +1396,7 @@ msgstr ""
 
 #: includes/api/class-weforms-entries-controller.php:136
 #: includes/api/class-weforms-entries-controller.php:193
-#: includes/class-ajax.php:655 includes/class-ajax.php:682
+#: includes/class-ajax.php:705 includes/class-ajax.php:732
 msgid "No entry ids provided!"
 msgstr ""
 
@@ -1388,7 +1433,7 @@ msgstr ""
 msgid "Entry Move To Trash successfully"
 msgstr ""
 
-#: includes/api/class-weforms-entries-controller.php:314
+#: includes/api/class-weforms-entries-controller.php:322
 #: includes/api/class-weforms-form-fields-controller.php:28
 #: includes/api/class-weforms-form-fields-controller.php:196
 #: includes/api/class-weforms-form-integration-controller.php:29
@@ -1408,7 +1453,7 @@ msgstr ""
 #: includes/api/class-weforms-forms-controller.php:163
 #: includes/api/class-weforms-forms-controller.php:170
 #: includes/api/class-weforms-forms-controller.php:197
-#: includes/api/class-weforms-forms-controller.php:988
+#: includes/api/class-weforms-forms-controller.php:991
 msgid "Unique identifier for the object"
 msgstr ""
 
@@ -1425,13 +1470,13 @@ msgid "Fields  deleted successfully "
 msgstr ""
 
 #: includes/api/class-weforms-forms-controller.php:245
-#: includes/class-ajax.php:516 includes/class-ajax.php:521
+#: includes/class-ajax.php:564 includes/class-ajax.php:569
 msgid "No form fields found!"
 msgstr ""
 
 #: includes/api/class-weforms-forms-controller.php:251
-#: includes/class-ajax.php:847 includes/class-ajax.php:856
-#: includes/class-ajax.php:897 includes/class-ajax.php:912
+#: includes/class-ajax.php:911 includes/class-ajax.php:920
+#: includes/class-ajax.php:961 includes/class-ajax.php:976
 msgid "reCAPTCHA validation failed"
 msgstr ""
 
@@ -1480,84 +1525,84 @@ msgid "%s quantity must be equal or less than %s"
 msgstr ""
 
 #: includes/api/class-weforms-forms-controller.php:560
-#: includes/functions.php:217
+#: includes/functions.php:266
 msgid "No form ID was found."
 msgstr ""
 
 #: includes/api/class-weforms-forms-controller.php:564
-#: includes/functions.php:221
+#: includes/functions.php:270
 msgid "No form fields were found."
 msgstr ""
 
 #: includes/api/class-weforms-forms-controller.php:570
-#: includes/functions.php:227
+#: includes/functions.php:276
 msgid "Could not create an entry"
 msgstr ""
 
-#: includes/api/class-weforms-forms-controller.php:797
-#: includes/api/class-weforms-forms-controller.php:822
-#: includes/class-ajax.php:343
+#: includes/api/class-weforms-forms-controller.php:800
+#: includes/api/class-weforms-forms-controller.php:825
+#: includes/class-ajax.php:390
 msgid "Could not create the form"
 msgstr ""
 
-#: includes/api/class-weforms-forms-controller.php:897
+#: includes/api/class-weforms-forms-controller.php:900
 msgid "Could not delete the form"
 msgstr ""
 
-#: includes/api/class-weforms-forms-controller.php:901
+#: includes/api/class-weforms-forms-controller.php:904
 msgid "form  deleted successfully"
 msgstr ""
 
-#: includes/api/class-weforms-forms-controller.php:924
+#: includes/api/class-weforms-forms-controller.php:927
 msgid "Could not duplicate the form"
 msgstr ""
 
-#: includes/api/class-weforms-forms-controller.php:1066
+#: includes/api/class-weforms-forms-controller.php:1069
 msgid "Form not found"
 msgstr ""
 
-#: includes/api/class-weforms-forms-controller.php:1072
+#: includes/api/class-weforms-forms-controller.php:1075
 msgid "Unable to delete form"
 msgstr ""
 
-#: includes/api/class-weforms-forms-controller.php:1099
-#: includes/class-ajax.php:302
+#: includes/api/class-weforms-forms-controller.php:1102
+#: includes/class-ajax.php:349
 msgid "No form ids provided!"
 msgstr ""
 
-#: includes/api/class-weforms-forms-controller.php:1110
+#: includes/api/class-weforms-forms-controller.php:1113
 msgid "form  deleted successfully "
 msgstr ""
 
-#: includes/api/class-weforms-forms-controller.php:1235
-#: includes/class-ajax.php:1141
+#: includes/api/class-weforms-forms-controller.php:1238
+#: includes/class-ajax.php:1205
 msgid "No file found to import."
 msgstr ""
 
-#: includes/api/class-weforms-forms-controller.php:1249
-#: includes/class-ajax.php:1154
+#: includes/api/class-weforms-forms-controller.php:1252
+#: includes/class-ajax.php:1218
 msgid "The forms have been imported successfully!"
 msgstr ""
 
-#: includes/api/class-weforms-forms-controller.php:1257
-#: includes/class-ajax.php:1156
+#: includes/api/class-weforms-forms-controller.php:1260
+#: includes/class-ajax.php:1220
 msgid "Something went wrong importing the file."
 msgstr ""
 
-#: includes/api/class-weforms-forms-controller.php:1260
-#: includes/class-ajax.php:1159
+#: includes/api/class-weforms-forms-controller.php:1263
+#: includes/class-ajax.php:1223
 msgid "Invalid file or file size too big."
 msgstr ""
 
-#: includes/api/class-weforms-forms-controller.php:1357
+#: includes/api/class-weforms-forms-controller.php:1360
 msgid "Form id not exists"
 msgstr ""
 
-#: includes/api/class-weforms-forms-controller.php:1440
+#: includes/api/class-weforms-forms-controller.php:1443
 msgid "Sorry, you have no permission to submit this form."
 msgstr ""
 
-#: includes/api/class-weforms-forms-controller.php:1482
+#: includes/api/class-weforms-forms-controller.php:1485
 msgid "Please provide a form id"
 msgstr ""
 
@@ -1571,7 +1616,7 @@ msgid "data not exist"
 msgstr ""
 
 #: includes/api/class-weforms-log-controller.php:85
-#: includes/class-ajax.php:1200
+#: includes/class-ajax.php:1264
 msgid "ago"
 msgstr ""
 
@@ -1579,24 +1624,25 @@ msgstr ""
 msgid "Weforms Setting"
 msgstr ""
 
-#: includes/api/class-weforms-uploads-controller.php:34
-#: includes/api/class-weforms-uploads-controller.php:41
-#: includes/api/class-weforms-uploads-controller.php:56
-#: includes/api/class-weforms-uploads-controller.php:63
+#: includes/api/class-weforms-uploads-controller.php:47
+#: includes/api/class-weforms-uploads-controller.php:54
+#: includes/api/class-weforms-uploads-controller.php:69
+#: includes/api/class-weforms-uploads-controller.php:76
 msgid "Unique identifier for the object."
 msgstr ""
 
-#: includes/api/class-weforms-uploads-controller.php:139
-#: includes/api/class-weforms-uploads-controller.php:151
-msgid "File Size exceeds limit!"
-msgstr ""
-
-#: includes/api/class-weforms-uploads-controller.php:207
+#: includes/api/class-weforms-uploads-controller.php:225
 msgid "could not upload file"
 msgstr ""
 
-#: includes/api/class-weforms-uploads-controller.php:356
+#: includes/api/class-weforms-uploads-controller.php:557
 msgid "Sorry, you have no permission to upload File."
+msgstr ""
+
+#: includes/api/class-weforms-uploads-controller.php:561
+#: includes/class-ajax-upload.php:151 includes/class-ajax-upload.php:165
+#: includes/functions.php:539 includes/functions.php:760
+msgid "Upload could not be accepted."
 msgstr ""
 
 #: includes/class-ajax.php:60
@@ -1607,69 +1653,74 @@ msgstr ""
 msgid "Invalid form id"
 msgstr ""
 
-#: includes/class-ajax.php:258
+#: includes/class-ajax.php:305
 msgid "Please provide a form name"
 msgstr ""
 
-#: includes/class-ajax.php:286 includes/class-ajax.php:441
+#: includes/class-ajax.php:333 includes/class-ajax.php:488
 msgid "No form id provided!"
 msgstr ""
 
-#: includes/class-ajax.php:728
+#: includes/class-ajax.php:761
+msgid "Login Required for submission."
+msgstr ""
+
+#: includes/class-ajax.php:789
 msgid "\"%s\" field requires a unique entry and \"%s\" has already been used."
 msgstr ""
 
-#: includes/class-ajax.php:739
+#: includes/class-ajax.php:800
 msgid "No form field was found."
 msgstr ""
 
 #: includes/class-dokan-integration.php:22
+#: includes/class-dokan-integration.php:23
 #: includes/templates/dokan/class-vendor-contact-form.php:12
 msgid "Vendor Contact Form"
 msgstr ""
 
-#: includes/class-dokan-integration.php:40
-#: includes/class-dokan-integration.php:109
+#: includes/class-dokan-integration.php:41
+#: includes/class-dokan-integration.php:110
 msgid "Contact Admin"
 msgstr ""
 
-#: includes/class-dokan-integration.php:98
+#: includes/class-dokan-integration.php:99
 msgid "Vendor Can Contact"
 msgstr ""
 
-#: includes/class-dokan-integration.php:99
+#: includes/class-dokan-integration.php:100
 msgid "Allow Vendors to contact admin from the dashbaord area"
 msgstr ""
 
-#: includes/class-dokan-integration.php:106
+#: includes/class-dokan-integration.php:107
 msgid "Contact Section Label"
 msgstr ""
 
-#: includes/class-dokan-integration.php:107
+#: includes/class-dokan-integration.php:108
 msgid "Label of contact section to show on vendor dashboard"
 msgstr ""
 
-#: includes/class-dokan-integration.php:114
+#: includes/class-dokan-integration.php:115
 msgid "Select Contact Form"
 msgstr ""
 
-#: includes/class-dokan-integration.php:115
+#: includes/class-dokan-integration.php:116
 msgid "Select a contact form that will show on the vendor dashboard."
 msgstr ""
 
-#: includes/class-field-manager.php:93
+#: includes/class-field-manager.php:95
 msgid "Custom Fields"
 msgstr ""
 
-#: includes/class-field-manager.php:113
+#: includes/class-field-manager.php:115
 msgid "Others"
 msgstr ""
 
-#: includes/class-form-preview.php:106
+#: includes/class-form-preview.php:117
 msgid "You must be logged in to preview this form."
 msgstr ""
 
-#: includes/class-form-preview.php:112
+#: includes/class-form-preview.php:123
 msgid "Sorry, you are not eligible to preview this form."
 msgstr ""
 
@@ -1693,25 +1744,25 @@ msgstr ""
 msgid "Form:"
 msgstr ""
 
-#: includes/class-form.php:290
+#: includes/class-form.php:325
 msgid "The form is not published yet."
 msgstr ""
 
-#: includes/class-form.php:477 includes/class-form.php:481
+#: includes/class-form.php:580 includes/class-form.php:584
 #: includes/templates/class-template-bug-report.php:66
 msgid "Closed"
 msgstr ""
 
-#: includes/class-form.php:483
+#: includes/class-form.php:586
 #: includes/templates/class-template-bug-report.php:63
 msgid "Open"
 msgstr ""
 
-#: includes/class-form.php:492
+#: includes/class-form.php:595
 msgid "Reached maximum entry limit"
 msgstr ""
 
-#: includes/class-form.php:506
+#: includes/class-form.php:609
 msgid "Requires login"
 msgstr ""
 
@@ -1719,11 +1770,19 @@ msgstr ""
 msgid "The form couldn't be found."
 msgstr ""
 
-#: includes/class-frontend-form.php:133
+#: includes/class-frontend-form.php:112
+msgid "Return to form"
+msgstr ""
+
+#: includes/class-frontend-form.php:152
 msgid "Open Form"
 msgstr ""
 
-#: includes/class-notification.php:295
+#: includes/class-frontend-form.php:159
+msgid "Powered by <a href=\"%s\" target=\"_blank\">weForms</a>"
+msgstr ""
+
+#: includes/class-notification.php:328
 msgid ".."
 msgstr ""
 
@@ -1815,12 +1874,12 @@ msgid "Large"
 msgstr ""
 
 #: includes/fields/class-abstract-fields.php:236
-#: includes/fields/class-field-column.php:85
+#: includes/fields/class-field-column.php:86
 msgid "CSS Class Name"
 msgstr ""
 
 #: includes/fields/class-abstract-fields.php:240
-#: includes/fields/class-field-column.php:89
+#: includes/fields/class-field-column.php:90
 msgid ""
 "Provide a container class name for this field. Available classes: "
 "wpuf-col-half, wpuf-col-half-last, wpuf-col-one-third, "
@@ -1836,15 +1895,15 @@ msgstr ""
 
 #: includes/fields/class-abstract-fields.php:256
 #: includes/fields/class-field-hidden.php:46
-#: includes/fields/class-field-html.php:59
-#: includes/fields/class-field-sectionbreak.php:61
+#: includes/fields/class-field-html.php:68
+#: includes/fields/class-field-sectionbreak.php:63
 msgid "Meta Key"
 msgstr ""
 
 #: includes/fields/class-abstract-fields.php:260
 #: includes/fields/class-field-hidden.php:50
-#: includes/fields/class-field-html.php:63
-#: includes/fields/class-field-sectionbreak.php:65
+#: includes/fields/class-field-html.php:72
+#: includes/fields/class-field-sectionbreak.php:67
 msgid "Name of the meta key this field will save to"
 msgstr ""
 
@@ -1934,32 +1993,32 @@ msgid "Checkbox"
 msgstr ""
 
 #: includes/fields/class-field-checkbox.php:61
-#: includes/fields/class-field-name.php:145
-#: includes/fields/class-field-radio.php:66
+#: includes/fields/class-field-name.php:152
+#: includes/fields/class-field-radio.php:67
 msgid "Show in inline list"
 msgstr ""
 
 #: includes/fields/class-field-checkbox.php:71
-#: includes/fields/class-field-name.php:155
-#: includes/fields/class-field-radio.php:76
+#: includes/fields/class-field-name.php:162
+#: includes/fields/class-field-radio.php:77
 msgid "Show this option in an inline list"
 msgstr ""
 
-#: includes/fields/class-field-column.php:69
+#: includes/fields/class-field-column.php:70
 msgid "Number of Columns"
 msgstr ""
 
-#: includes/fields/class-field-column.php:73
-#: includes/fields/class-field-recaptcha.php:177
-#: includes/fields/class-field-sectionbreak.php:57
+#: includes/fields/class-field-column.php:74
+#: includes/fields/class-field-recaptcha.php:178
+#: includes/fields/class-field-sectionbreak.php:59
 msgid "Title of the section"
 msgstr ""
 
-#: includes/fields/class-field-column.php:77
+#: includes/fields/class-field-column.php:78
 msgid "Space Between Columns"
 msgstr ""
 
-#: includes/fields/class-field-column.php:81
+#: includes/fields/class-field-column.php:82
 msgid "Add padding space between columns. e.g: 10"
 msgstr ""
 
@@ -1967,38 +2026,50 @@ msgstr ""
 msgid "Date / Time"
 msgstr ""
 
-#: includes/fields/class-field-date.php:61
+#: includes/fields/class-field-date.php:78
 msgid "Date Format"
 msgstr ""
 
-#: includes/fields/class-field-date.php:65
+#: includes/fields/class-field-date.php:82
 msgid "The date format"
 msgstr ""
 
-#: includes/fields/class-field-date.php:73
+#: includes/fields/class-field-date.php:90
 msgid "Enable time input"
 msgstr ""
 
-#: includes/fields/class-field-date.php:85
+#: includes/fields/class-field-date.php:102
 msgid "Set this as publish time input"
+msgstr ""
+
+#: includes/fields/class-field-date.php:110
+msgid "Toggle Keyboard input for Date"
+msgstr ""
+
+#: includes/fields/class-field-date.php:115
+msgid "Force Datepicker Input"
+msgstr ""
+
+#: includes/fields/class-field-date.php:119
+msgid "Disables Keyboard Input and uses the Datepicker Format"
 msgstr ""
 
 #: includes/fields/class-field-dropdown.php:9
 msgid "Dropdown"
 msgstr ""
 
-#: includes/fields/class-field-dropdown.php:71
+#: includes/fields/class-field-dropdown.php:72
 msgid "Select Text"
 msgstr ""
 
-#: includes/fields/class-field-dropdown.php:75
+#: includes/fields/class-field-dropdown.php:76
 msgid ""
 "First element of the select dropdown. Leave this empty if you don't want to "
 "show this field"
 msgstr ""
 
-#: includes/fields/class-field-dropdown.php:94
-#: includes/fields/class-field-multidropdown.php:65
+#: includes/fields/class-field-dropdown.php:95
+#: includes/fields/class-field-multidropdown.php:75
 msgid "— Select —"
 msgstr ""
 
@@ -2017,26 +2088,26 @@ msgstr ""
 msgid "Email Address"
 msgstr ""
 
-#: includes/fields/class-field-email.php:68
-#: includes/fields/class-field-text.php:101
-#: includes/fields/class-field-url.php:61
+#: includes/fields/class-field-email.php:70
+#: includes/fields/class-field-text.php:105
+#: includes/fields/class-field-url.php:65
 msgid "Unique Values Only"
 msgstr ""
 
-#: includes/fields/class-field-email.php:73
-#: includes/fields/class-field-text.php:106
-#: includes/fields/class-field-url.php:66
+#: includes/fields/class-field-email.php:75
+#: includes/fields/class-field-text.php:110
+#: includes/fields/class-field-url.php:70
 msgid ""
 "Select this option to limit user input to unique values only. This will "
 "require that a value entered in a field does not currently exist in the "
 "entry database for that field."
 msgstr ""
 
-#: includes/fields/class-field-email.php:81
+#: includes/fields/class-field-email.php:83
 msgid "Auto-populate Email"
 msgstr ""
 
-#: includes/fields/class-field-email.php:86
+#: includes/fields/class-field-email.php:88
 msgid ""
 "If a user is logged into the site, this email field will be auto-populated "
 "with his email. And form's email field will be hidden."
@@ -2058,16 +2129,27 @@ msgstr ""
 msgid "Custom HTML"
 msgstr ""
 
-#: includes/fields/class-field-html.php:51
+#: includes/fields/class-field-html.php:60
 msgid "Html Codes"
 msgstr ""
 
-#: includes/fields/class-field-html.php:55
+#: includes/fields/class-field-html.php:64
 msgid "Paste your HTML codes, WordPress shortcodes will also work here"
 msgstr ""
 
-#: includes/fields/class-field-html.php:79
+#: includes/fields/class-field-html.php:88
 msgid "HTML Section"
+msgstr ""
+
+#: includes/fields/class-field-humanpresence.php:35
+msgid "Human Presence Anti-Spam Required"
+msgstr ""
+
+#: includes/fields/class-field-humanpresence.php:37
+msgid ""
+"To enable Human Presence Anti-Spam on weForms, <a href=\"%s\" "
+"target=\"_blank\">Install and activate the plugin</a> on your site. Once "
+"installed, toggle on the weForms form you want to protect."
 msgstr ""
 
 #: includes/fields/class-field-image.php:9
@@ -2113,8 +2195,8 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: includes/fields/class-field-name.php:46
-#: includes/fields/class-field-name.php:174
+#: includes/fields/class-field-name.php:51
+#: includes/fields/class-field-name.php:181
 #: includes/importer/class-importer-wpforms.php:161
 #: includes/templates/class-template-admission-form.php:34
 #: includes/templates/class-template-employee-information.php:43
@@ -2127,8 +2209,8 @@ msgstr ""
 msgid "First"
 msgstr ""
 
-#: includes/fields/class-field-name.php:61
-#: includes/fields/class-field-name.php:179
+#: includes/fields/class-field-name.php:67
+#: includes/fields/class-field-name.php:186
 #: includes/importer/class-importer-wpforms.php:166
 #: includes/templates/class-template-admission-form.php:40
 #: includes/templates/class-template-employee-information.php:49
@@ -2136,8 +2218,8 @@ msgstr ""
 msgid "Middle"
 msgstr ""
 
-#: includes/fields/class-field-name.php:78
-#: includes/fields/class-field-name.php:184
+#: includes/fields/class-field-name.php:85
+#: includes/fields/class-field-name.php:191
 #: includes/importer/class-importer-wpforms.php:171
 #: includes/templates/class-template-admission-form.php:45
 #: includes/templates/class-template-employee-information.php:54
@@ -2150,38 +2232,38 @@ msgstr ""
 msgid "Last"
 msgstr ""
 
-#: includes/fields/class-field-name.php:99
+#: includes/fields/class-field-name.php:106
 msgid "Format"
 msgstr ""
 
-#: includes/fields/class-field-name.php:102
+#: includes/fields/class-field-name.php:109
 msgid "First and Last name"
 msgstr ""
 
-#: includes/fields/class-field-name.php:103
+#: includes/fields/class-field-name.php:110
 msgid "First, Middle and Last name"
 msgstr ""
 
-#: includes/fields/class-field-name.php:108
-#: includes/fields/class-field-name.php:129
+#: includes/fields/class-field-name.php:115
+#: includes/fields/class-field-name.php:136
 msgid "Select format to use for the name field"
 msgstr ""
 
-#: includes/fields/class-field-name.php:116
+#: includes/fields/class-field-name.php:123
 msgid "Auto-populate Name"
 msgstr ""
 
-#: includes/fields/class-field-name.php:121
+#: includes/fields/class-field-name.php:128
 msgid ""
 "If a user is logged into the site, this name field will be auto-populated "
 "with his first-last/display name. And form's name field will be hidden."
 msgstr ""
 
-#: includes/fields/class-field-name.php:125
+#: includes/fields/class-field-name.php:132
 msgid "Label"
 msgstr ""
 
-#: includes/fields/class-field-name.php:137
+#: includes/fields/class-field-name.php:144
 msgid "Hide Sub Labels"
 msgstr ""
 
@@ -2189,50 +2271,50 @@ msgstr ""
 msgid "Radio"
 msgstr ""
 
-#: includes/fields/class-field-recaptcha.php:32
-#: includes/fields/class-field-recaptcha.php:76
+#: includes/fields/class-field-recaptcha.php:33
+#: includes/fields/class-field-recaptcha.php:77
 msgid "reCaptcha API key is missing."
 msgstr ""
 
-#: includes/fields/class-field-recaptcha.php:155
+#: includes/fields/class-field-recaptcha.php:156
 msgid "Site key and Secret key"
 msgstr ""
 
-#: includes/fields/class-field-recaptcha.php:157
+#: includes/fields/class-field-recaptcha.php:158
 msgid ""
 "You need to set Site key and Secret key in <a href=\"%s\" "
 "target=\"_blank\">Settings</a> in order to use \"Recaptcha\" field. <a "
 "href=\"%s\" target=\"_blank\">Click here to get the these key</a>."
 msgstr ""
 
-#: includes/fields/class-field-recaptcha.php:173
-#: includes/fields/class-field-sectionbreak.php:53
+#: includes/fields/class-field-recaptcha.php:174
+#: includes/fields/class-field-sectionbreak.php:55
 #: includes/templates/class-template-employee-information.php:132
 #: includes/templates/class-template-loan-application-form.php:28
 msgid "Title"
 msgstr ""
 
-#: includes/fields/class-field-recaptcha.php:184
+#: includes/fields/class-field-recaptcha.php:185
 msgid "Enable noCaptcha"
 msgstr ""
 
-#: includes/fields/class-field-recaptcha.php:185
+#: includes/fields/class-field-recaptcha.php:186
 msgid "Enable Invisible reCaptcha"
 msgstr ""
 
-#: includes/fields/class-field-recaptcha.php:190
+#: includes/fields/class-field-recaptcha.php:191
 msgid "Select reCaptcha type"
 msgstr ""
 
-#: includes/fields/class-field-recaptcha.php:198
+#: includes/fields/class-field-recaptcha.php:199
 msgid "Light"
 msgstr ""
 
-#: includes/fields/class-field-recaptcha.php:199
+#: includes/fields/class-field-recaptcha.php:200
 msgid "Dark"
 msgstr ""
 
-#: includes/fields/class-field-recaptcha.php:204
+#: includes/fields/class-field-recaptcha.php:205
 msgid "Select reCaptcha Theme"
 msgstr ""
 
@@ -2240,16 +2322,16 @@ msgstr ""
 msgid "Section Break"
 msgstr ""
 
-#: includes/fields/class-field-sectionbreak.php:69
+#: includes/fields/class-field-sectionbreak.php:71
 #: includes/templates/class-template-real-estate-listing.php:117
 msgid "Description"
 msgstr ""
 
-#: includes/fields/class-field-sectionbreak.php:73
+#: includes/fields/class-field-sectionbreak.php:75
 msgid "Some details text about the section"
 msgstr ""
 
-#: includes/fields/class-field-sectionbreak.php:89
+#: includes/fields/class-field-sectionbreak.php:91
 msgid "Some description about this section"
 msgstr ""
 
@@ -2261,47 +2343,51 @@ msgstr ""
 msgid "Website URL"
 msgstr ""
 
+#: includes/fields/class-field-url.php:31
+msgid "The URL must contain a protocol i.e. http://example.com"
+msgstr ""
+
 #: includes/fields/class-fields-pro.php:17
 msgid "This is a premium field. You need to upgrade."
 msgstr ""
 
-#: includes/functions.php:755
+#: includes/functions.php:1539
 msgid "Entry ID"
 msgstr ""
 
-#: includes/functions.php:756
+#: includes/functions.php:1540
 msgid "Form ID"
 msgstr ""
 
-#: includes/functions.php:757
+#: includes/functions.php:1541
 msgid "Form Name"
 msgstr ""
 
-#: includes/functions.php:761
+#: includes/functions.php:1545
 msgid "System"
 msgstr ""
 
-#: includes/functions.php:763
+#: includes/functions.php:1547
 msgid "Site Administrator Email"
 msgstr ""
 
-#: includes/functions.php:765
+#: includes/functions.php:1549
 msgid "Site Title"
 msgstr ""
 
-#: includes/functions.php:766
+#: includes/functions.php:1550
 msgid "Site URL"
 msgstr ""
 
-#: includes/functions.php:767
+#: includes/functions.php:1551
 msgid "Embedded Page Title"
 msgstr ""
 
-#: includes/functions.php:774
+#: includes/functions.php:1558
 msgid "User ID"
 msgstr ""
 
-#: includes/functions.php:776
+#: includes/functions.php:1560
 #: includes/integrations/mailpoet/component/template.php:50
 #: includes/templates/class-template-conference-proposal.php:38
 #: includes/templates/class-template-donation-form.php:37
@@ -2313,129 +2399,141 @@ msgstr ""
 msgid "Last Name"
 msgstr ""
 
-#: includes/functions.php:777
+#: includes/functions.php:1561
 msgid "Display Name"
 msgstr ""
 
-#: includes/functions.php:778
+#: includes/functions.php:1562
 msgid "Email"
 msgstr ""
 
-#: includes/functions.php:782
+#: includes/functions.php:1566
 msgid "URL's"
 msgstr ""
 
-#: includes/functions.php:784
+#: includes/functions.php:1568
 msgid "Embeded Page URL"
 msgstr ""
 
-#: includes/functions.php:785
+#: includes/functions.php:1569
 msgid "Referer URL"
 msgstr ""
 
-#: includes/functions.php:786
+#: includes/functions.php:1570
 msgid "Login URL"
 msgstr ""
 
-#: includes/functions.php:787
+#: includes/functions.php:1571
 msgid "Logout URL"
 msgstr ""
 
-#: includes/functions.php:788
+#: includes/functions.php:1572
 msgid "Register URL"
 msgstr ""
 
-#: includes/functions.php:789
+#: includes/functions.php:1573
 msgid "Lost Password URL"
 msgstr ""
 
-#: includes/functions.php:790
+#: includes/functions.php:1574
 msgid "Personal Data Erase Confirmation URL"
 msgstr ""
 
-#: includes/functions.php:791
+#: includes/functions.php:1575
 msgid "Personal Data Export Confirmation URL"
 msgstr ""
 
-#: includes/functions.php:984
+#: includes/functions.php:1768
 msgid "Images"
 msgstr ""
 
-#: includes/functions.php:988
+#: includes/functions.php:1772
 msgid "Audio"
 msgstr ""
 
-#: includes/functions.php:992
+#: includes/functions.php:1776
 msgid "Videos"
 msgstr ""
 
-#: includes/functions.php:996
+#: includes/functions.php:1780
 msgid "PDF"
 msgstr ""
 
-#: includes/functions.php:1000
+#: includes/functions.php:1784
 msgid "Office Documents"
 msgstr ""
 
-#: includes/functions.php:1004
+#: includes/functions.php:1788
 msgid "Zip Archives"
 msgstr ""
 
-#: includes/functions.php:1008
+#: includes/functions.php:1792
 msgid "Executable Files"
 msgstr ""
 
-#: includes/functions.php:1012
+#: includes/functions.php:1796
 msgid "CSV"
 msgstr ""
 
-#: includes/functions.php:1082
+#: includes/functions.php:1866
 #: includes/importer/class-importer-abstract.php:898
 #: includes/importer/class-importer-gf.php:271
 #: includes/templates/class-template-to-do-list.php:67
 msgid "Thanks for contacting us! We will get in touch with you shortly."
 msgstr ""
 
-#: includes/functions.php:1086
-#: includes/importer/class-importer-abstract.php:901
-#: includes/importer/class-importer-gf.php:274
-msgid "Submit Query"
+#: includes/functions.php:1870
+#: includes/templates/class-template-admission-form.php:135
+#: includes/templates/class-template-bug-report.php:180
+#: includes/templates/class-template-comment-and-rating.php:56
+#: includes/templates/class-template-employee-information.php:241
+#: includes/templates/class-template-polling-form.php:47
+#: includes/templates/class-template-product-order-form.php:140
+#: includes/templates/class-template-restaurant-reservation.php:111
+#: includes/templates/class-template-to-do-list.php:70
+msgid "Submit"
 msgstr ""
 
-#: includes/functions.php:1102
-#: includes/importer/class-importer-abstract.php:905
+#: includes/functions.php:1886
+#: includes/importer/class-importer-abstract.php:906
 msgid "Form submission hasn't been started yet"
 msgstr ""
 
-#: includes/functions.php:1103
-#: includes/importer/class-importer-abstract.php:906
+#: includes/functions.php:1887
+#: includes/importer/class-importer-abstract.php:907
 msgid "Form submission is now closed."
 msgstr ""
 
-#: includes/functions.php:1105
-#: includes/importer/class-importer-abstract.php:908
+#: includes/functions.php:1889
+#: includes/importer/class-importer-abstract.php:909
 msgid "You need to login to submit a query."
 msgstr ""
 
-#: includes/functions.php:1108
-#: includes/importer/class-importer-abstract.php:911
+#: includes/functions.php:1892
+#: includes/importer/class-importer-abstract.php:912
 msgid "Sorry, we have reached the maximum number of submissions."
 msgstr ""
 
-#: includes/functions.php:1122
+#: includes/functions.php:1907
 msgid "PayPal"
 msgstr ""
 
-#: includes/functions.php:1123
+#: includes/functions.php:1908
 msgid "Credit Card"
 msgstr ""
 
-#: includes/functions.php:1169
+#: includes/functions.php:1954
 msgid "Admin Notification"
 msgstr ""
 
 #: includes/importer/class-importer-abstract.php:152
 msgid "%s Detected"
+msgstr ""
+
+#: includes/importer/class-importer-abstract.php:153
+msgid ""
+"Hey, looks like you have <strong>%s</strong> installed. Would you like to "
+"<strong>import</strong> the forms into weForms?"
 msgstr ""
 
 #: includes/importer/class-importer-abstract.php:156
@@ -2498,6 +2596,11 @@ msgstr[1] ""
 msgid "You are not allowed."
 msgstr ""
 
+#: includes/importer/class-importer-abstract.php:901
+#: includes/importer/class-importer-gf.php:274
+msgid "Submit Query"
+msgstr ""
+
 #: includes/integrations/erp/class-integration-erp.php:13
 msgid "WP ERP"
 msgstr ""
@@ -2526,8 +2629,8 @@ msgstr ""
 msgid "Please map the form input fields with mailpoet required fields"
 msgstr ""
 
-#: includes/integrations/mailpoet/component/template.php:61
-msgid "%sMailPoet Newsletters%s plugin does not exists. Please install the plugin ."
+#: includes/integrations/mailpoet/component/template.php:62
+msgid "%sMailPoet Newsletters%s plugin does not exist. Please install the plugin."
 msgstr ""
 
 #: includes/integrations/slack/class-integration-slack.php:13
@@ -2542,28 +2645,16 @@ msgstr ""
 msgid "Sprout Invoices"
 msgstr ""
 
-#: includes/integrations/sprout-invoices/class-integration-sprout-invoices.php:323
+#: includes/integrations/sprout-invoices/class-integration-sprout-invoices.php:339
 msgid "Invoice Submitted: Form <a href=\"%s\">#%s</a>."
 msgstr ""
 
-#: includes/integrations/sprout-invoices/class-integration-sprout-invoices.php:365
+#: includes/integrations/sprout-invoices/class-integration-sprout-invoices.php:388
 msgid "Invoice Submitted: Form %s."
 msgstr ""
 
-#: includes/integrations/sprout-invoices/class-integration-sprout-invoices.php:476
+#: includes/integrations/sprout-invoices/class-integration-sprout-invoices.php:499
 msgid "Estimate Submitted: Form %s."
-msgstr ""
-
-#: includes/library/appsero/Insights.php:660
-msgid "If you have a moment, please let us know why you are deactivating:"
-msgstr ""
-
-#: includes/library/appsero/Insights.php:675
-msgid "I rather wouldn't say"
-msgstr ""
-
-#: includes/library/appsero/Insights.php:676
-msgid "Submit & Deactivate"
 msgstr ""
 
 #: includes/templates/class-template-admission-form.php:12
@@ -2612,17 +2703,6 @@ msgstr ""
 #: includes/templates/class-template-admission-form.php:113
 #: includes/templates/class-template-donation-form.php:72
 msgid "Payment Method"
-msgstr ""
-
-#: includes/templates/class-template-admission-form.php:135
-#: includes/templates/class-template-bug-report.php:180
-#: includes/templates/class-template-comment-and-rating.php:56
-#: includes/templates/class-template-employee-information.php:241
-#: includes/templates/class-template-polling-form.php:47
-#: includes/templates/class-template-product-order-form.php:140
-#: includes/templates/class-template-restaurant-reservation.php:111
-#: includes/templates/class-template-to-do-list.php:70
-msgid "Submit"
 msgstr ""
 
 #: includes/templates/class-template-blank.php:12
@@ -4379,53 +4459,53 @@ msgstr ""
 msgid "No contact form assigned yet by marketplace owner."
 msgstr ""
 
-#: weforms.php:393
+#: weforms.php:394
 msgid "Docs"
 msgstr ""
 
-#: weforms.php:424
+#: weforms.php:427
 msgid "Your installed PHP Version is: "
 msgstr ""
 
-#: weforms.php:425
+#: weforms.php:428
 msgid "The <strong>weForms</strong> plugin requires PHP version <strong>"
 msgstr ""
 
-#: weforms.php:425
+#: weforms.php:428
 msgid "</strong> or greater."
 msgstr ""
 
-#: weforms.php:444
+#: weforms.php:447
 msgid "<h1>An Error Occured</h1>"
 msgstr ""
 
-#: weforms.php:445
+#: weforms.php:448
 msgid "<h2>Your installed PHP Version is: "
 msgstr ""
 
-#: weforms.php:446
+#: weforms.php:449
 msgid "<p>The <strong>weforms</strong> plugin requires PHP version <strong>"
 msgstr ""
 
-#: weforms.php:446
+#: weforms.php:449
 msgid "</strong> or greater"
 msgstr ""
 
-#: weforms.php:447
+#: weforms.php:450
 msgid "<p>The version of your PHP is "
 msgstr ""
 
-#: weforms.php:447
+#: weforms.php:450
 msgid "unsupported and old"
 msgstr ""
 
-#: weforms.php:448
+#: weforms.php:451
 msgid ""
 "You should update your PHP software or contact your host regarding this "
 "matter.</p>"
 msgstr ""
 
-#: weforms.php:450
+#: weforms.php:453
 msgid "Plugin Activation Error"
 msgstr ""
 

@@ -52,21 +52,32 @@ class WeForms_Form_Preview {
                 return;
             }
 
-            if ( !isset( $form_settings['sharing_hash'] ) || $form_settings['sharing_hash'] !== $_hash ) {
-                return;
-            }
+			if (
+				! isset( $form_settings['sharing_hash'] ) ||
+				! \is_string( $form_settings['sharing_hash'] ) ||
+				'' === $form_settings['sharing_hash'] ||
+				! \hash_equals( $form_settings['sharing_hash'], $_hash )
+			) {
+				return;
+			}
 
             $this->is_preview = false;
         } else {
             $this->form_id = isset( $_GET['form_id'] ) ? intval( $_GET['form_id'] ) : 0;
         }
 
-        add_action( 'pre_get_posts', [ $this, 'pre_get_posts' ] );
-        add_filter( 'template_include', [ $this, 'template_include' ] );
-
-        add_filter( 'the_title', [ $this, 'the_title' ] );
-        add_filter( 'the_content', [ $this, 'the_content' ] );
-        add_filter( 'get_the_excerpt', [ $this, 'the_content' ] );
+        add_action( 'pre_get_posts', array( $this, 'pre_get_posts' ) );
+        add_filter( 'the_title', array( $this, 'the_title' ) );
+		/**
+		 * The form replaces the content after core's do_shortcode pass (priority 11), so
+		 * request text echoed by the form is never parsed as a shortcode. The placeholder
+		 * post content is discarded first so its own shortcodes do not run either.
+		 */
+		\add_filter( 'the_content', '__return_empty_string' );
+		\add_filter( 'the_content', array( $this, 'the_content' ), 12 );
+		\add_filter( 'get_the_excerpt', array( $this, 'the_content' ), 12 );
+        add_filter( 'home_template_hierarchy', array( $this, 'use_page_template_hierarchy' ) );
+		add_filter( 'frontpage_template_hierarchy', array( $this, 'use_page_template_hierarchy' ) );
         add_filter( 'post_thumbnail_html', '__return_empty_string' );
     }
 
@@ -129,12 +140,31 @@ class WeForms_Form_Preview {
         }
     }
 
+
+    /**
+	 * Use page template types.
+     *
+     * Instead of manually locating one page template with the highest priority,
+     * we are going to use the template hierarchy hooks to render the highest priority template.
+     * This resolves issues with Block theme's templating.
+	 *
+	 * @since 1.6.12
+	 * @param array $templates The list of templates in descending order of priority from WordPress.
+	 *
+	 * @return array
+	 */
+	public function use_page_template_hierarchy( $templates ) {
+
+		return array( 'page.php', 'single.php', 'index.php' );
+	}
     /**
      * Limit the page templates to singular pages only
      *
+     * @deprecated 1.6.11
      * @return string
      */
-    public function template_include() {
-        return locate_template( [ 'page.php', 'single.php', 'index.php' ] );
+    public function template_include( ) {
+        _deprecated_function( __METHOD__, 'WeForms 1.6.11' );
+        return locate_template( array( 'page.php', 'single.php', 'index.php' ) );
     }
 }

@@ -29,6 +29,34 @@ class WeForms_Form {
     public $data = null;
 
     /**
+     * Derived/formatted stats & metadata used by admin/AJAX/API responses.
+     * Declared explicitly to avoid PHP 8.2 "dynamic property" deprecations.
+     *
+     * @var int
+     */
+    public $entries = 0;
+
+    /**
+     * @var array
+     */
+    public $settings = [];
+
+    /**
+     * @var int
+     */
+    public $views = 0;
+
+    /**
+     * @var int
+     */
+    public $payments = 0;
+
+    /**
+     * @var array
+     */
+    public $author = [];
+
+    /**
      * Form fields
      *
      * @var array
@@ -98,7 +126,10 @@ class WeForms_Form {
         $form_fields = [];
 
         foreach ( $fields as $key => $content ) {
-            $field = maybe_unserialize( $content->post_content );
+            // Security fix: Prevent PHP Object Injection by restricting allowed classes
+            $field = is_serialized( $content->post_content )
+                ? @unserialize( $content->post_content, [ 'allowed_classes' => false ] )
+                : $content->post_content;
 
             if ( empty( $field['template']  ) ) {
                 continue;
@@ -139,10 +170,14 @@ class WeForms_Form {
                 $field['recaptcha_theme']   = isset( $field['recaptcha_theme'] ) ? $field['recaptcha_theme'] : 'light';
             }
 
-            $form_fields[] = apply_filters( 'weforms-get-form-field', $field );
+            // Check if meta_key has changed when saving form compared current entries
+            if ( isset( $field['name'] ) ) {
+                $field['original_name'] = $field['name'];
+            }
+            $form_fields[] = apply_filters( 'weforms-get-form-field', $field, $this->id );
         }
 
-        $this->form_fields = apply_filters( 'weforms-get-form-fields', $form_fields );
+        $this->form_fields = apply_filters( 'weforms-get-form-fields', $form_fields, $this->id );
 
         return $this->form_fields;
     }
@@ -271,7 +306,7 @@ class WeForms_Form {
         $settings = get_post_meta( $this->id, 'wpuf_form_settings', true );
         $default  = weforms_get_default_form_settings();
 
-        return array_merge( $default, $settings );
+        return apply_filters( 'weforms-get-form-settings', array_merge( $default, $settings ), $this->id );
     }
 
     /**
@@ -365,6 +400,74 @@ class WeForms_Form {
      */
     public function entries() {
         return new WeForms_Form_Entry_Manager( $this->id, $this );
+    }
+
+    /**
+     * When a user is editing their form they may change a fields name.
+     * This method will loop through existing entries to match the new field names.
+     *
+     * @since 1.6.9
+     *
+     * @param int $form_id
+     * @param array $form_fields
+     */
+    public function maybe_update_entries( $form_fields ) {
+        $changed_fields = $this->get_changed_fields( $form_fields );
+        // Loop through changed fields and update entries
+        foreach ( $changed_fields as $old => $new) {
+            $updated_fields = $this->rename_field( $old, $new );
+        }
+     }
+
+    /**
+     * When a user is editing their form they may change a fields name.
+     * This method will loop through all fields that have changed.
+     *
+     * @since 1.6.9
+     *
+     * @param int $form_id
+     * @param array $form_fields
+     *
+     * @return array
+     */
+    public function get_changed_fields( $form_fields ) {
+        $changed_fields = array();
+        foreach ( $form_fields as $field ) {
+            // All form fields should have an original name.
+            if ( empty( $field['original_name'] ) ) {
+                continue;
+            }
+            if ( $field['name'] !== $field['original_name'] ) {
+                $changed_fields[$field['original_name']] = $field['name'];
+            } else {
+                continue;
+            }
+        }
+        return $changed_fields;
+
+    }
+
+    /**
+     * When a user changes the field names of a form, the existing entries will need updated.
+     * This method will loop through the existing entries and update them will the new names.
+     *
+     * @since 1.6.9
+     *
+     * @param int $form_id
+     * @param array $form_fields
+     *
+     * @return array
+     */
+    public function rename_field ( $old, $new ) {
+        global $wpdb;
+
+        $entries  = weforms_get_form_entries( $this->id );
+
+        foreach ( $entries as $entry ) {
+            $entry_id    = $entry->id;
+            $values      = weforms_get_entry_meta( $entry_id );
+            $update_keys = $wpdb->update( $wpdb->weforms_entrymeta, array( 'meta_key' => $new ), array( 'meta_key' => $old, 'weforms_entry_id' => $entry_id ) );
+        }
     }
 
     /**

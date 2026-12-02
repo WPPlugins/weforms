@@ -109,17 +109,19 @@ class WeForms_Ajax {
         $integrations  = array();
 
         if ( isset( $post_data['settings'] ) ) {
-            $settings = (array) json_decode( $post_data['settings'] );
+            $settings                  = json_decode( $post_data['settings'], true );
+            $settings['message']       = sanitize_text_field( $settings['message'] );
+            $settings['url']           = sanitize_url( $settings['url'] );
+            $settings['limit_message'] = sanitize_text_field( $settings['limit_message'] );
         } else {
             $settings = isset( $form_data['wpuf_settings'] ) ? $form_data['wpuf_settings'] : [];
         }
 
+        $settings = $this->set_sharing_hash( $settings, absint( $form_data['wpuf_form_id'] ) );
+
         if ( isset( $post_data['integrations'] ) ) {
             $integrations = (array) json_decode( $post_data['integrations'] );
         }
-
-        // $form_fields   = wp_unslash( $form_fields );
-        // $notifications = wp_unslash( $notifications );
 
         $form_fields   = json_decode( $form_fields, true );
         $notifications = json_decode( $notifications, true );
@@ -135,9 +137,54 @@ class WeForms_Ajax {
 
         $form_fields = weforms()->form->save( $data );
 
+        // Update Old Entry meta_key if changed
+        $form_id = $form_data['wpuf_form_id'];
+        $form    = weforms()->form->get( $form_id );
+
+        $form->maybe_update_entries( $form_fields );
+
         do_action( 'weforms_update_form', $form_data['wpuf_form_id'], $form_fields, $settings );
 
-        wp_send_json_success( [ 'form_fields' => $form_fields ] );
+        wp_send_json_success(
+            array(
+                'form_fields' => $form_fields,
+                'settings'    => $settings,
+            )
+        );
+    }
+
+    /**
+     * Set the form share hash on the server.
+     *
+     * A stored hash is kept as it is, so published share links keep working. When sharing is
+     * turned on and no hash is stored, a new one is generated here. A hash sent by the browser
+     * is never used.
+     *
+     * @since 1.6.31
+     *
+     * @param array $settings Form settings submitted by the form builder.
+     * @param int   $form_id  Form ID.
+     *
+     * @return array Form settings with the server-side share hash.
+     */
+    private function set_sharing_hash( $settings, $form_id ) {
+        if ( ! \is_array( $settings ) ) {
+            return $settings;
+        }
+
+        unset( $settings['sharing_hash'] );
+
+        $stored = \get_post_meta( $form_id, 'wpuf_form_settings', true );
+
+        if ( \is_array( $stored ) && ! empty( $stored['sharing_hash'] ) && \is_string( $stored['sharing_hash'] ) ) {
+            $settings['sharing_hash'] = $stored['sharing_hash'];
+        }
+
+        if ( empty( $settings['sharing_hash'] ) && isset( $settings['sharing_on'] ) && 'on' === $settings['sharing_on'] ) {
+            $settings['sharing_hash'] = \wp_generate_password( 32, false );
+        }
+
+        return $settings;
     }
 
     /**
@@ -509,7 +556,8 @@ class WeForms_Ajax {
         $payment        = $entry->get_payment_data();
 
         if ( isset( $payment->payment_data ) && is_serialized( $payment->payment_data ) ) {
-            $payment->payment_data = unserialize( $payment->payment_data );
+            // Security fix: Prevent PHP Object Injection by restricting allowed classes
+            $payment->payment_data = @unserialize( $payment->payment_data, [ 'allowed_classes' => false ] );
         }
 
         if ( false === $fields ) {
@@ -525,7 +573,7 @@ class WeForms_Ajax {
         $has_empty          = false;
         $answers            = [];
         $respondentPoints   = isset( $form_settings['total_points'] ) ? floatval( $form_settings['total_points'] ) : 0;
-
+        $fields_formatted   = array();
         foreach ( $fields as $key => $field ) {
             if ( $form_settings['quiz_form'] == 'yes' ) {
                 $selectedAnswers    = isset( $field['selected_answers'] ) ? $field['selected_answers'] : '';
@@ -536,7 +584,6 @@ class WeForms_Ajax {
 
                 if ( $template == 'radio_field' || $template == 'dropdown_field' ) {
                     $answers[$field['name']] = true;
-
                     if ( empty( $givenAnswer ) ) {
                         $answers[$field['name']] = false;
                         $respondentPoints -= $fieldPoints;
@@ -572,12 +619,14 @@ class WeForms_Ajax {
                 }
             } elseif ( empty( $field['value'] ) ) {
                 $has_empty      = true;
-                break;
+                continue;
+            } else {
+                $field = WeForms_Form_Entry_Manager::format_entry_value( $field );
+                array_push( $fields_formatted, $field );
             }
         }
-
         $response = [
-            'form_fields'       => $fields,
+            'form_fields'       => $fields_formatted,
             'form_settings'     => $form_settings,
             'meta_data'         => $metadata,
             'payment_data'      => $payment,
@@ -585,6 +634,7 @@ class WeForms_Ajax {
             'respondent_points' => $respondentPoints,
             'answers'           => $answers,
         ];
+
 
         wp_send_json_success( $response );
     }
@@ -696,11 +746,22 @@ class WeForms_Ajax {
      */
     public function handle_frontend_submission() {
         check_ajax_referer( 'wpuf_form_add' );
-
         $form_id       = isset( $_POST['form_id'] ) ? intval( $_POST['form_id'] ) : 0;
         $page_id       = isset( $_POST['page_id'] ) ? intval( $_POST['page_id'] ) : 0;
-
         $form          = weforms()->form->get( $form_id );
+
+        /**
+         * Check if form submission is open. This resolves broken access control with unauthenticated users.
+         * Access is now checked on frontend form rendering and submission.
+         */
+        $form_submission_status = $form->is_submission_open();
+        if ( is_wp_error( $form_submission_status ) ) {
+            wp_send_json( [
+                'success'     => false,
+                'error'       => __( 'Login Required for submission.', 'weforms' ),
+            ] );
+        }
+
         $form_settings = $form->get_settings();
         $form_fields   = $form->get_fields();
         $entry_fields  = $form->prepare_entries();
@@ -756,21 +817,38 @@ class WeForms_Ajax {
 
         $entry_fields = apply_filters( 'weforms_before_entry_submission', $entry_fields, $form, $form_settings, $form_fields );
 
-        $entry_id = weforms_insert_entry( [
-            'form_id' => $form_id,
-        ], $entry_fields );
-
-        if ( is_wp_error( $entry_id ) ) {
+        //check for entry_fields for a return error
+        if ( is_wp_error( $entry_fields ) ) {
             wp_send_json( [
                 'success' => false,
-                'error'   => $entry_id->get_error_message(),
+                'error'   => $entry_fields->get_error_message(),
             ] );
+        } else {
+            $entry_id = 1;
+            $global_settings = weforms_get_settings();
+            if ( empty( $form_settings['after_submission'] ) ) {
+                $entry_id = weforms_insert_entry( [
+                    'form_id' => $form_id,
+                ], $entry_fields );
+                if ( is_wp_error( $entry_id ) ) {
+                    wp_send_json( [
+                        'success' => false,
+                        'error'   => $entry_id->get_error_message(),
+                    ] );
+                }
+                // Fire a hook for integration
+                do_action( 'weforms_entry_submission', $entry_id, $form_id, $page_id, $form_settings );
+                $notification = new WeForms_Notification( [
+                    'form_id'  => $form_id,
+                    'page_id'  => $page_id,
+                    'entry_id' => $entry_id,
+                ] );
+                $notification->send_notifications();
+            }
         }
-
         // redirect URL
         $show_message = false;
-        $redirect_to  = false;
-
+        $redirect_to = false;
         if ( $form_settings['redirect_to'] == 'page' ) {
             $redirect_to = get_permalink( $form_settings['page_id'] );
         } elseif ( $form_settings['redirect_to'] == 'url' ) {
@@ -780,15 +858,9 @@ class WeForms_Ajax {
         } else {
             $show_message = true;
         }
-
-        // Fire a hook for integration
-        do_action( 'weforms_entry_submission', $entry_id, $form_id, $page_id, $form_settings );
-
         $field_search = $field_replace = [];
-
         foreach ( $form_fields as $r_field ) {
             $field_search[] = '{' . $r_field['name'] . '}';
-
             if ( $r_field['template'] == 'name_field' ) {
                 $field_replace[] = implode( ' ', explode( '|', $entry_fields[ $r_field['name'] ] ) );
             } else if ( $r_field['template'] == 'address_field' ) {
@@ -798,66 +870,58 @@ class WeForms_Ajax {
             }
         }
         $message = str_replace( $field_search, $field_replace, $form_settings['message'] );
-
         // send the response
         $response = apply_filters( 'weforms_entry_submission_response', [
-            'success'      => true,
-            'redirect_to'  => $redirect_to,
+            'success'   => true,
+            'redirect_to' => $redirect_to,
             'show_message' => $show_message,
-            'message'      => $message,
-            'data'         => $_POST,
-            'form_id'      => $form_id,
-            'entry_id'     => $entry_id,
+            'message'   => $message,
+            'data'    => $_POST,
+            'form_id'   => $form_id,
+            'entry_id'  => $entry_id,
+            'entry_fields' =>$entry_fields,
         ] );
-
-        $notification = new WeForms_Notification( [
-            'form_id'  => $form_id,
-            'page_id'  => $page_id,
-            'entry_id' => $entry_id,
-        ] );
-
-        $notification->send_notifications();
 
         weforms_clear_buffer();
         wp_send_json( $response );
-    }
+        }
 
-    function validate_reCaptchav3( $secret ) {
-        check_ajax_referer( 'wpuf_form_add' );
+        function validate_reCaptchav3( $secret ) {
+            check_ajax_referer( 'wpuf_form_add' );
 
-        $post_data          = wp_unslash($_POST);
-        $token              = $post_data['g-recaptcha-response'];
-        $action             = $post_data['g-action'];
-        $google_captcha_url = esc_url( 'https://www.google.com/recaptcha/api/siteverify' );
+            $post_data          = wp_unslash($_POST);
+            $token              = $post_data['g-recaptcha-response'];
+            $action             = $post_data['g-action'];
+            $google_captcha_url = esc_url( 'https://www.google.com/recaptcha/api/siteverify' );
 
-        $response = wp_remote_post( $google_captcha_url,
-            array(
-                'method'      => 'POST',
-                'body'        => array(
-                    'secret'   => $secret,
-                    'response' => $token
+            $response = wp_remote_post( $google_captcha_url,
+                array(
+                    'method'      => 'POST',
+                    'body'        => array(
+                        'secret'   => $secret,
+                        'response' => $token
+                    )
                 )
-            )
-        );
+            );
 
 
-        if ( is_wp_error( $response ) ) {
-            wp_send_json( [
-                'success'     => false,
-                'error'       => __( 'reCAPTCHA validation failed', 'weforms' ),
-            ] );
-        } else {
-            $api_response = json_decode( wp_remote_retrieve_body( $response ), true );
-            if( $api_response["success"] == '1' && $api_response["action"] == $action  ) {
-                return true;
-            } else {
+            if ( is_wp_error( $response ) ) {
                 wp_send_json( [
                     'success'     => false,
                     'error'       => __( 'reCAPTCHA validation failed', 'weforms' ),
                 ] );
+            } else {
+                $api_response = json_decode( wp_remote_retrieve_body( $response ), true );
+                if( $api_response["success"] == '1' && $api_response["action"] == $action  ) {
+                    return true;
+                } else {
+                    wp_send_json( [
+                        'success'     => false,
+                        'error'       => __( 'reCAPTCHA validation failed', 'weforms' ),
+                    ] );
+                }
             }
         }
-    }
     /**
      * reCaptcha Validation
      *
